@@ -847,7 +847,10 @@ if(!sound(S))S=seed();if(!S.needs)S.needs=firstNeeds();
 if(S.why&&typeof S.why==='object')for(const [x,y] of Object.entries(S.why))if(POSN[x]&&y&&y.text)S.notes.push({id:Math.max(...S.notes.map(n=>n.id))+1,team:US,pos:x,types:['Our view'],text:y.text,playerIds:named(y.text),at:String(y.at).length>10?y.at:y.at+'T12:00',by:y.by,who:'',how:''});
 delete S.why;delete S.flag;for(const n of S.notes)if(n.who)n.who=n.who.replace(/^text from /,'');
 if(S.next.TOR&&S.next.TOR.text==='Send the Varsho offer')S.next.TOR.text='Decide if we send the Varsho offer';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+/** A trade someone added and left without players. It is never saved, and it goes away when they leave it. */
+const blank=t=>!t.theirs.length&&!t.ours.length&&(t.blank||(t.log||[]).every(x=>!(x.theirs||[]).length&&!(x.ours||[]).length));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...S,trades:S.trades.filter(t=>!blank(t))}))}catch(_){}};
+function drop(keep){const n=S.trades.length;S.trades=S.trades.filter(t=>t.id===keep||!blank(t));if(S.trades.length===n)return;best=null;save();if(!S.trades.some(t=>t.id==ui.id.trades))ui.id.trades=null}
 /** The rules call the middle plan Both, because it can buy and sell. People see Neutral. */
 const leanName=l=>l==='Both'?'Neutral':l;
 /* ---------- offer history ---------- */
@@ -1163,7 +1166,7 @@ function draw(){
   $('#R').innerHTML=`<button id="back" class="a" data-do="back">Back to ${ui.tab==='recs'?'recommended':ui.tab==='team'?'our team':ui.tab}</button>`+(id==null&&!ui.note&&!ui.deal?'':cards(rec[ui.tab](id)));if(ui.deal||ui.note&&ui.tab==='notes')for(const x of document.querySelectorAll('#L tr.on'))x.classList.remove('on')}
 /** Keeps the address in step. Some viewers and phones refuse this, and the page works the same without it. */
 const address=h=>{try{history.replaceState(null,'','#'+h)}catch(_){}};
-function go(t,id){if(t!==ui.tab){ui.q='';ui.cap=150}if(!(ui.hold&&t==='trades'&&id==ui.hold.id))ui.hold=null;ui.tab=t;ui.edit=null;ui.note=null;ui.deal=0;if(id!=null){ui.id[t]=/^(teams|recs|team)$/.test(t)?id:+id;document.body.classList.add('rec')}else document.body.classList.remove('rec');const y=$('#L').scrollTop,keep=id!=null;draw();if(keep)$('#L').scrollTop=y;$('#R').scrollTop=0;$('#M').scrollTop=0;address(t+(id!=null?'/'+id:''))}
+function go(t,id){drop(t==='trades'&&id!=null?+id:null);if(t!==ui.tab){ui.q='';ui.cap=150}if(!(ui.hold&&t==='trades'&&id==ui.hold.id))ui.hold=null;ui.tab=t;ui.edit=null;ui.note=null;ui.deal=0;if(id!=null){ui.id[t]=/^(teams|recs|team)$/.test(t)?id:+id;document.body.classList.add('rec')}else document.body.classList.remove('rec');const y=$('#L').scrollTop,keep=id!=null;draw();if(keep)$('#L').scrollTop=y;$('#R').scrollTop=0;$('#M').scrollTop=0;address(t+(id!=null?'/'+id:''))}
 
 /* ---------- note box ---------- */
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),flat=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1189,7 +1192,7 @@ document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
 document.addEventListener('focusin',ev=>{if(ev.target.dataset.in)ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset.row){ev.preventDefault();go(ui.tab,ev.target.dataset.row)}
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='nt'&&ui.note)DO.savenote();});
-function start(a,x){ui.note=null;ui.deal=0;const id=Math.max(0,...S.trades.map(t=>t.id))+1;ui.tab='trades';ui.id.trades=id;ui.q='';document.body.classList.add('rec');const sib=S.trades.filter(t=>t.team===a&&t.theirs.some(i=>x.theirs.includes(i))).pop(),them=x.from==='Them';act(x.msg||'Trade started',()=>{if(them)for(const t of S.trades)if(t.talk===x.talk&&!shut(t)&&t.status!=='Not sent')t.status='Countered';S.trades.push({id,talk:x.talk||(sib?sib.talk:id),team:a,theirs:[...x.theirs],ours:[...x.ours],from:them?'Them':'Us',status:them?'Waiting on us':'Not sent',due:'',at:S.now,chance:them?5:x.chance||0})});$('#R').scrollTop=0}
+function start(a,x){ui.note=null;ui.deal=0;drop();const id=Math.max(0,...S.trades.map(t=>t.id))+1;ui.tab='trades';ui.id.trades=id;ui.q='';document.body.classList.add('rec');const sib=S.trades.filter(t=>t.team===a&&t.theirs.some(i=>x.theirs.includes(i))).pop(),them=x.from==='Them';act(x.msg||'Trade started',()=>{if(them)for(const t of S.trades)if(t.talk===x.talk&&!shut(t)&&t.status!=='Not sent')t.status='Countered';S.trades.push({id,...(x.theirs.length||x.ours.length?{}:{blank:1}),talk:x.talk||(sib?sib.talk:id),team:a,theirs:[...x.theirs],ours:[...x.ours],from:them?'Them':'Us',status:them?'Waiting on us':'Not sent',due:'',at:S.now,chance:them?5:x.chance||0})});$('#R').scrollTop=0}
 /** A yes ends every other offer with that team. Offers elsewhere that need the same players come up as the next thing to do. */
 function mark(t,v,sure){
   if(!sure&&/^(Waiting on them|Agreed)$/.test(v)&&early(t).length){ui.hold={id:t.id,v};if(ui.tab!=='trades'||ui.id.trades!=t.id)return go('trades',t.id);draw();return}
@@ -1207,8 +1210,8 @@ const DO={
  startrec(){const a=ui.id.recs;start(a,{theirs:recNow(a).x.theirs,ours:recNow(a).x.ours,chance:recNow(a).chance})},
  recstep(){const a=ui.id.recs,x=recNow(a),n=S.next[a];act(`Next step set for ${club[a].city}`,()=>S.next[a]={text:x.title,due:x.due||(n&&n.due>=S.now.slice(0,10)?n.due:S.now.slice(0,10)),by:n?n.by:'Director'})},
  skiprec(){const a=ui.id.recs,x=recNow(a);act('Skipped',()=>{S.skip=[...(S.skip||[]),(x.pull?'pull':'')+Rules.sideKey(a,x.x.theirs,x.x.ours)]});if(!recNow(a)){ui.id.recs=null;document.body.classList.remove('rec');draw()}},
- undo(){S=JSON.parse(undo);best=null;save();if(ui.tab==='trades'&&!S.trades.some(t=>t.id==ui.id.trades))ui.id.trades=null;if(!S.notes.some(n=>n.id===ui.id.notes))ui.id.notes=null;draw();$('#toast').hidden=true},
- more(){ui.cap+=300;drawList()},back(){document.body.classList.remove('rec');address(ui.tab)},
+ undo(){S=JSON.parse(undo);best=null;drop(ui.tab==='trades'?ui.id.trades:null);save();if(ui.tab==='trades'&&!S.trades.some(t=>t.id==ui.id.trades))ui.id.trades=null;if(!S.notes.some(n=>n.id===ui.id.notes))ui.id.notes=null;draw();$('#toast').hidden=true},
+ more(){ui.cap+=300;drawList()},back(){document.body.classList.remove('rec');ui.note=null;ui.deal=0;drop();draw();address(ui.tab)},
  editstep(){ui.edit='step';draw();$('#es').focus()},canceledit(){ui.edit=null;draw()},
  savestep(){const x=$('#es').value.trim(),a=ui.id.teams,v={text:x,due:$('#ed').value+($('#eh').value?'T'+$('#eh').value:''),by:$('#eo').value};if(!x||!$('#ed').value){(x?$('#ed'):$('#es')).focus();return}ui.edit=null;act('Next step saved',()=>S.next[a]=v)},
  donestep(){const a=ui.id.teams;act('Next step done',()=>delete S.next[a])},
