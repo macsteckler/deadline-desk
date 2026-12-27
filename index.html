@@ -1001,7 +1001,7 @@ function linked(n){let h=e(n.text);for(const p of P(n.playerIds)){const nm=[p.na
 /* ---------- lists ---------- */
 const ui={tab:'recs',id:{recs:null,team:null,teams:null,players:null,trades:null},sort:{recs:['n',1],team:['need',1],teams:['due',1],players:['note',-1],trades:['due',1]},q:'',own:'',view:'notes',pos:'',tv:'open',cap:150,edit:null,note:null};
 const COL={
- team:[['pos','Position','23%','c1'],['rank','Rank of 30','15%','c2 num'],['who','Players','29%','f'],['wins','Wins left','13%','f num wl'],['need','Need','20%','f']],
+ team:[['pos','Position','23%','c1'],['rank','Rank of 30','15%','c2 num'],['who','Players','24%','f'],['wins','Wins left','12%','f num wl'],['need','Need','26%','f']],
  recs:[['n','#','6%','h num'],['title','Recommended','31%','c1'],['need','Fills','14%','f'],['value','Value to us','13%','c2 num'],['chance','Chance','12%','f'],['flags','Heads up','24%','f']],
  teams:[['club','Team','18%','c1'],['due','Next step','24%','f'],['note','Last note','23%','f'],['trade','Best trade','23%','f'],['chance','Chance','12%','f']],
  players:[['name','Player','25%','c1'],['pos','Pos','7%','h'],['worth','Surplus','12%','c2 num'],['status','Status','15%','f'],['note','Last note','41%','f']],
@@ -1019,6 +1019,9 @@ function depth(){const B=bests();if(depthFor===B)return depthMemo;depthFor=B;con
   return depthMemo=Object.fromEntries(Object.keys(POSN).map(x=>{const all=D.teams.map(t=>{const l=((m[x]||{})[t.abbr]||[]).sort((a,b)=>Rules.winsNow(b)-Rules.winsNow(a)||(b.surplus?.mid??-99)-(a.surplus?.mid??-99));return {a:t.abbr,l,w:Rules.r1(l.slice(0,DEEP[x]||1).reduce((n,p)=>n+Rules.winsNow(p),0))}}).sort((a,b)=>b.w-a.w),us=all.find(c=>c.a===US),i=S.needs.indexOf(x);
     return [x,{id:x,l:us.l,w:us.w,rank:all.filter(c=>c.w>us.w).length+1,tied:all.filter(c=>c.w===us.w).length>1,all,avg:all.reduce((n,c)=>n+c.w,0)/all.length,need:i<0?0:i+1,filled:i>=0&&plan().needs[i].filledBy}]}))}
 const place=x=>`${x.tied?'Tied ':''}${nth(x.rank)}`;
+/** Leadership's reason for each sample decision: 1 is why it is a need, 0 is why a low rank is not one. It shows only while that decision stands. */
+const WHY={CF:[1,'Young is getting on base at .285'],SP:[1,'Thin behind Griffin and Cavalli'],RP:[1,'Lord and Poulin are both hurt'],'3B':[0,'Vivas gets on base at .321, under control through 2031'],'2B':[0,'Nuñez gets on base at .331, under control through 2030'],C:[0,'Giving Ford, 23, time to play']};
+const whyNeed=x=>x.filled?'Filled by a trade':WHY[x.id]&&WHY[x.id][0]===(x.need?1:0)?WHY[x.id][1]:'';
 const needPick=x=>`<select data-need="${x.id}" aria-label="Need: ${POSN[x.id]}">${opt('0','Not a need',String(x.need))}${Array.from({length:S.needs.length+(x.need?0:1)},(_,i)=>opt(String(i+1),nth(i+1),String(x.need))).join('')}</select>`;
 function rows(){
   const q=norm(ui.q),hit=t=>!q||norm(t).includes(q),[k,d]=ui.sort[ui.tab],z=(a,b)=>a<b?-1:a>b?1:0;let r;
@@ -1035,7 +1038,7 @@ function rows(){
     const O=STAT,v=x=>k==='club'?full(x.t.team):k==='get'?names(x.t.theirs):k==='give'?names(x.t.ours):k==='value'?x.v:k==='at'?lastChange(x.t).at:O.indexOf(x.t.status)+(x.t.due||'~');r.sort((a,b)=>d*z(v(a),v(b)))}
   return r}
 const cell={
- team:x=>[row1(av(x.id),`<b>${cap(POSN[x.id])}</b>`),place(x),`${e(F.list(x.l.slice(0,DEEP[x.id]?3:2).map(last)))||'Nobody'}${x.l.length>(DEEP[x.id]?3:2)?` <span class="sub">+${x.l.length-(DEEP[x.id]?3:2)}</span>`:''}`,x.w.toFixed(1),`${needPick(x)}${x.filled?'<div class="sub">Filled by a trade</div>':''}`],
+ team:x=>[row1(av(x.id),`<b>${cap(POSN[x.id])}</b>`),place(x),`${e(F.list(x.l.slice(0,DEEP[x.id]?3:2).map(last)))||'Nobody'}${x.l.length>(DEEP[x.id]?3:2)?` <span class="sub">+${x.l.length-(DEEP[x.id]?3:2)}</span>`:''}`,x.w.toFixed(1),`${needPick(x)}${whyNeed(x)?`<div class="sub">${e(whyNeed(x))}</div>`:''}`],
  recs:x=>[`<span class="sub">${x.step||''}</span>`,row1(av(x.id),`<b>${e(x.title)}</b>`),x.need?cap(x.need):'',x.ask||x.pull?'<span class="sub">–</span>':tone(x.v),x.ask?'<span class="sub">Not asked</span>':x.pull||x.turn?'':LIKE[x.chance]||'Not set',x.flags.slice(0,x.step?3:2).map(f=>`<div>${/^Answer due/.test(f)?`<b>${e(f)}</b>`:e(f)}</div>`).join('')],
  teams:x=>[row1(av(x.id),`<b>${e(club[x.id].city)}</b>`),
   x.s?`<div class="two">${e(x.s.text)}</div><div class="sub">${due(x.s.due)} · ${e(x.s.by)}</div>`:'<span class="sub">None set</span>',
@@ -1087,7 +1090,7 @@ function helpAt(x){const s=state(),n={label:POSN[x],positions:[x],source:'confir
 const rec={
  team(x){const t=depth()[x],h=helpAt(x),arm=DEEP[x],top=t.all[0],o=p=>p.ops?`${p.ops.toFixed(3).replace(/^0/,'')} OPS`:((/^([\d.]+ ERA)/.exec(p.stats||'')||[])[1]||''),reg=t.all.map(c=>c.l.find(p=>p.ops)).filter(Boolean),ours=t.l.find(p=>p.ops),next=D.players.filter(p=>p.team===US&&p.level!=='MLB'&&p.pos===x&&p.orgRank).sort((a,b)=>a.orgRank-b.orgRank).slice(0,3),half=t.need?`Need ${t.need} of ${S.needs.length}`:'Not a need';
   return `${head(av(x,' big'),cap(POSN[x]),`${place(t)} of 30, ${half.toLowerCase()}`)}
-  <dl>${fld('Projected wins left',`${t.w.toFixed(1)} <span class="sub">average team ${t.avg.toFixed(1)}</span>`)}${fld('Best team',`${top.a===US?'Us':link('teams',top.a,club[top.a].city)} <span class="sub">${top.w.toFixed(1)}</span>`)}${ours&&!arm?fld('OPS this season',`${o(ours).replace(' OPS','')} <span class="sub">${last(ours)}, ${nth(reg.filter(p=>p.ops>ours.ops).length+1)} of ${reg.length} regulars</span>`):''}${fld('Need',needPick(t)+(t.filled?' <span class="sub">Filled by a trade</span>':''))}</dl>
+  <dl>${fld('Projected wins left',`${t.w.toFixed(1)} <span class="sub">average team ${t.avg.toFixed(1)}</span>`)}${fld('Best team',`${top.a===US?'Us':link('teams',top.a,club[top.a].city)} <span class="sub">${top.w.toFixed(1)}</span>`)}${ours&&!arm?fld('OPS this season',`${o(ours).replace(' OPS','')} <span class="sub">${last(ours)}, ${nth(reg.filter(p=>p.ops>ours.ops).length+1)} of ${reg.length} regulars</span>`):''}${fld('Need',needPick(t)+(whyNeed(t)?`<div class="sub">${e(whyNeed(t))}</div>`:''))}</dl>
   <h2>${arm?'Our staff':'Who plays there'}</h2><table><thead><tr><th>Player</th><th>This season</th><th>Control</th><th class="num">Wins left</th></tr></thead><tbody>${t.l.map(p=>`<tr><td>${link('players',p.id,p.name)}${/^Injured/.test(p.rosterStatus||'')?`<div class="sub">${e(p.rosterStatus.replace('Injured ','').toLowerCase())} injured list</div>`:''}</td><td>${o(p)||'–'}</td><td>${p.controlThrough||'–'}</td><td class="num">${Rules.winsNow(p).toFixed(1)}</td></tr>`).join('')||'<tr><td class="sub">Nobody listed here</td></tr>'}</tbody></table>
   ${next.length?`<h2>In the minors</h2><table><tbody>${next.map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.level)}</td><td class="num">No. ${p.orgRank} prospect</td></tr>`).join('')}</tbody></table>`:''}
   <h2>Trades that would help</h2>${h.length?`<table><thead><tr><th>Team</th><th>Trade</th><th class="num">Value to us</th><th>Chance</th></tr></thead><tbody>${h.map(y=>`<tr><td>${link('teams',y.a,club[y.a].city)}</td><td>${y.live?link('trades',y.live,swap(y.t)):y.idea?`Ask about ${e(names(y.t.theirs))}`:e(swap(y.t))}</td><td class="num">${y.idea?'–':tone(y.v)}</td><td>${y.idea?'Not asked':LIKE[y.chance]||'Not set'}</td></tr>`).join('')}</tbody></table>`:`<p class="sub">${t.need?'None found':'None found. Mark this as a need to see players to ask about'}</p>`}`},
