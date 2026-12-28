@@ -134,6 +134,10 @@ summary{color:var(--link);cursor:pointer;margin-top:12px;width:max-content}
  .card{padding:12px 16px}.row button{padding:0 12px}.row{gap:8px}input,select,textarea,#T select{font-size:16px;height:40px}.row label>*{font-size:16px}button{height:40px}button.a{min-height:28px}
  .bal{grid-template-columns:1fr}.said{grid-template-columns:minmax(0,1fr) auto}.said span{grid-column:1/-1}
 }
+.rn>h1{margin-top:28px}
+@media(min-width:1181px){.home:not(.open) .hn{max-width:1204px;display:grid;grid-template-columns:minmax(0,820px) minmax(280px,360px);grid-template-rows:auto 1fr;column-gap:24px}.hn .ha,.hn .hb{grid-column:1}.hn .rn{grid-column:2;grid-row:1/3}.home.open .rn{display:none}.home:not(.open) .rn>h1{margin-top:2px}}
+.note .sub{align-items:center}
+@media(min-width:1181px) and (max-width:1400px){.home:not(.open) .hn{grid-template-columns:minmax(0,820px) 280px;column-gap:16px}.home:not(.open) .mv .act{width:164px}.home:not(.open) .mv{column-gap:12px}}
 </style></head><body>
 <div id="O" hidden></div><header><div class="top"><b>Deadline Desk</b><div id="T"></div></div><div id="A"><button class="main" data-do="newnote">Add note</button><button class="main" data-do="newtrade">Add trade</button></div></header>
 <div id="W"><nav id="N" aria-label="Main"></nav><main id="M"><section id="L" aria-label="List"></section><section id="R" aria-label="Record"></section></main></div>
@@ -1132,10 +1136,10 @@ function offerCard(t){const us=t.status==='Waiting on us',said=newest(notesOf.cl
 function drawHome(){const all=recs(),asks=all.filter(x=>x.ask);
   if(ui.group===2&&asks.length){$('#L').innerHTML=`<div class="hm"><button class="a" data-group="0">Back to home</button><h1>Players to ask about</h1><div class="sub set0">Their teams have not said they are available.</div><ol>${asks.map(x=>card(`data-row="${x.id}"`,x.id,e(names(x.x.theirs)),subs([club[x.id].city+(x.need?`, fills ${x.need}`:''),...x.flags]),'','')).join('')}</ol></div>`;return []}
   const best=bestTrades(),open=openOffers(),said=timed();
-  $('#L').innerHTML=`<div class="hm"><h1>Best trades</h1><button class="a rl" data-tab="rules">Rules: ${mil(SET.salary)} in salary, ${SET.ours}% our value, ${LIKE[SET.chance]} chance or better, fair within ${mil(SET.fair)}</button>${best.length?`<ol>${best.map(bestCard).join('')}</ol>`:'<p class="sub">No new trade clears our rules right now</p>'}
+  $('#L').innerHTML=`<div class="hm hn"><div class="ha"><h1>Best trades</h1><button class="a rl" data-tab="rules">Rules: ${mil(SET.salary)} in salary, ${SET.ours}% our value, ${LIKE[SET.chance]} chance or better, fair within ${mil(SET.fair)}</button>${best.length?`<ol>${best.map(bestCard).join('')}</ol>`:'<p class="sub">No new trade clears our rules right now</p>'}
   <h1 class="h1b">Open offers</h1>${open.length?`<ol>${open.map(offerCard).join('')}</ol>`:'<p class="sub">No open offers</p>'}
-  ${said.length?`<h2>Timing in other notes</h2><div class="more">${said.map(n=>`<button data-go="teams:${n.team}"><span>${e(club[n.team].city)}<span class="sub">${e(n.text)}</span></span><span class="sub nw">${day(n.at)}</span></button>`).join('')}</div>`:''}
-  ${asks.length?`<div class="more ask"><button data-group="2"><span>Players to ask about</span><b>${asks.length}</b></button></div>`:''}</div>`;return []}
+  </div><aside class="rn" aria-labelledby="rn"><h1 id="rn">Recent notes</h1><div class="card">${noteList(newest(S.notes).slice(0,5))}</div></aside><div class="hb">${said.length?`<h2>Timing in other notes</h2><div class="more">${said.map(n=>`<button data-go="teams:${n.team}"><span>${e(club[n.team].city)}<span class="sub">${e(n.text)}</span></span><span class="sub nw">${day(n.at)}</span></button>`).join('')}</div>`:''}
+  ${asks.length?`<div class="more ask"><button data-group="2"><span>Players to ask about</span><b>${asks.length}</b></button></div>`:''}</div></div>`;return []}
 /** The rules the GM and the Director of Acquisitions can change. Each has a short list of values, so a typo can't break the search. */
 const mil=v=>`$${v}M`,RULES=[['salary','Salary we can add','Across every trade we make before the deadline',[0,5,10,15,20,30],mil],
  ['ours','Weight on our own value','The rest of the ranking goes to market value',[0,25,50,75,100],v=>v+'%'],
