@@ -836,7 +836,7 @@ const byId=Object.fromEntries(D.players.map(p=>[p.id,p])),club=Object.fromEntrie
 const idOf=n=>{const p=D.players.find(p=>p.name===n&&p.surplus)||D.players.find(p=>p.name===n);return p&&p.id};
 /** A prospect's rank in his own team's system, such as "Nationals No. 8 prospect". */
 const orgRank=p=>`${/(\S+ (?:Sox|Jays)|\S+)$/.exec(club[p.team].name)[1]} No. ${p.orgRank} prospect`;
-const clubs=D.teams.filter(t=>t.abbr!==US),full=a=>club[a]?club[a].name:'Internal';
+const clubs=D.teams.filter(t=>t.abbr!==US),full=a=>club[a]?club[a].name:'Our team';
 
 /* ---------- state: call notes, next steps, trades ---------- */
 /** Our big leaguers whose last name is in the text. */
@@ -1164,8 +1164,10 @@ function drawList(){if(ui.tab==='recs')return drawHome();if(ui.tab==='rules')ret
   return r}
 
 /* ---------- records ---------- */
+/** On a major league contract: in the majors or on a 40-man roster, with a salary on record. */
+const paid=p=>p.salary2026!=null&&(p.level==='MLB'||p.forty);
 const fld=(l,v,w)=>`<div${w?' class="wide"':''}><dt>${l}</dt><dd>${v}</dd></div>`;
-function noteList(l,ctx){return newest(l).map(n=>`<div class="note">${ICON[n.how]||ICON['']}<p>${linked(n)}</p><div class="sub"><span>${when(n.at)}, ${time(n.at)}</span><span>${e(n.by)}${n.who?`, ${n.how?e(n.how.toLowerCase())+' with ':''}${e(n.who)}`:''}</span>${ctx!=='club'?(n.team===US?'<span>Internal</span>':link('teams',n.team,club[n.team].city)):''}${n.mine?`<button class="a" data-del="${n.id}">Delete</button>`:''}</div></div>`).join('')||'<div class="sub">No notes yet</div>'}
+function noteList(l,ctx){return newest(l).map(n=>`<div class="note">${ICON[n.how]||ICON['']}<p>${linked(n)}</p><div class="sub"><span>${when(n.at)}, ${time(n.at)}</span><span>${e(n.by)}${n.who?`, ${n.how?e(n.how.toLowerCase())+' with ':''}${e(n.who)}`:''}</span>${ctx!=='club'?(n.team===US?'<span>Our team</span>':link('teams',n.team,club[n.team].city)):''}${n.mine?`<button class="a" data-del="${n.id}">Delete</button>`:''}</div></div>`).join('')||'<div class="sub">No notes yet</div>'}
 /** The note form opens over any page, or sits on a team's or player's page. */
 const boxed=()=>!!(ui.note&&ui.note.box);let noteBox=0;
 function noteForm(){
@@ -1174,10 +1176,10 @@ function noteForm(){
 function noteExtra(){
   const f=ui.note,all=boxed(),c=ui.tab==='teams'&&!all,with_=c||all&&f.team!==US&&!!club[f.team];
   return `<div class="said">${f.ids.map(i=>{const p=byId[i],u=p.team===US;return `<span>${e(p.name)} <span class="sub">${p.team}</span></span><select data-said="${i}" aria-label="What changed for ${e(p.name)}">${(u?[['','Just mentioned'],['want','They want him']]:[['','No status change'],['Trade block','Trade block'],['Listening','Listening'],['Not available','Not available']]).map(o=>opt(o[0],o[1],f.said[i]||'')).join('')}</select><button class="a" data-drop="${i}">Remove</button>`}).join('')}</div>
-  <div class="row"><label>From<select data-nf="by">${OWN.map(o=>opt(o,o,f.by)).join('')}</select></label>
-  ${c?'':`<label>${all?'About':'Team'}<select data-nf="team">${opt(US,'Internal',f.team)}${clubs.map(t=>opt(t.abbr,t.city,f.team)).join('')}</select></label>`}${with_?`<label>Spoke with<select data-nf="who">${['GM','Assistant GM','Pro scouting director','Pro scout'].map(o=>opt(o,o,f.who)).join('')}</select></label>`:''}</div>
+  <div class="row"><label>Written by<select data-nf="by">${OWN.map(o=>opt(o,o,f.by)).join('')}</select></label>
+  ${c?'':`<label>Applies to<select data-nf="team">${opt(US,'Our team',f.team)}${clubs.map(t=>opt(t.abbr,t.city,f.team)).join('')}</select></label>`}${with_?`<label>Spoke with<select data-nf="who">${['GM','Assistant GM','Pro scouting director','Pro scout'].map(o=>opt(o,o,f.who)).join('')}</select></label>`:''}</div>
   ${with_?`<div class="row"><label class="g">Next step<input data-nf="step" value="${e(f.step)}" placeholder="Leave blank to keep the current one"></label><label>Due<input type="date" data-nf="due" value="${e(f.due)}"></label></div>`:''}
-  <div class="row"><button class="main" data-do="savenote">Save note</button><button data-do="cancelnote">Cancel</button></div><div id="ne" class="late" style="margin-top:8px" hidden>Name a player, or choose the team it is about</div>`}
+  <div class="row"><button class="main" data-do="savenote">Save note</button><button data-do="cancelnote">Cancel</button></div><div id="ne" class="late" style="margin-top:8px" hidden>Name a player, or choose the team it applies to</div>`}
 function tradeTable(l,a){return `<table><thead><tr><th>Trade</th><th class="num">Value to us</th><th>Chance</th><th></th></tr></thead><tbody>${l.map((b,i)=>`<tr><td>${b.idea?'Ask about ':''}${P(b.theirs).map(p=>link('players',p.id,last(p))).join(', ')} for ${P(b.ours).map(p=>link('players',p.id,last(p))).join(', ')}</td><td class="num">${b.idea?'–':tone(b.v)}</td><td>${b.idea?'Not asked':LIKE[setChance(a,b)]||'–'}</td><td class="num"><button class="a" data-start="${a}:${bests()[a].indexOf(b)}">Start trade</button></td></tr>`).join('')}</tbody></table>`}
 const recNow=a=>recs().find(x=>x.id===a);
 /** Trades on the table or found by the search that would fill a position. */
@@ -1219,12 +1221,12 @@ const rec={
   ${ps.length?`<h2>Their players we have asked about</h2><table><tbody>${ps.map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.pos)}</td><td>${e(status(p))}</td><td class="num">${p.surplus?money(p.surplus.mid):'–'}</td></tr>`).join('')}</tbody></table>`:''}`},
  players(i){const p=byId[i],w=wanted(i),n=notesOf.player(i),tr=S.trades.filter(t=>!shut(t)&&[...t.theirs,...t.ours].includes(i)),opts=p.team===US?['Not offered','Trade block','Listening','Untouchable']:['Not asked','Trade block','Listening','Not available'],st=status(p),hit=!['SP','RP'].includes(p.pos);
   return `${head(av(init(p),' p big'),e(p.name),`${p.team===US?'Washington Nationals':link('teams',p.team,full(p.team))}, ${e(p.posLabel)}, age ${p.age}`)}
-  <dl>${fld('Surplus value',p.surplus?money(p.surplus.mid):'Not modeled')}${p.publicMid!=null?fld('Market value',money(p.publicMid)):''}${fld('Control',p.level==='MLB'?(p.controlThrough?'Through '+p.controlThrough:'–'):`${e(p.level)}${p.orgRank?`, ${e(orgRank(p))}`:''}`)}</dl>
+  <dl>${fld('Surplus value',p.surplus?money(p.surplus.mid)+'<div class="sub">What he’s worth to us beyond his salary</div>':'Not modeled')}${p.publicMid!=null?fld('Market value',money(p.publicMid)+'<div class="sub">What other teams would likely say he’s worth</div>'):''}${paid(p)?fld('Salary',`${money(p.salary2026)} this season${p.owed2026||p.est?`<div class="sub">${[p.owed2026?money(p.owed2026)+' still owed':'',p.est?'estimated':''].filter(Boolean).join(', ')}</div>`:''}`):''}${fld('Control',p.level==='MLB'?(p.controlThrough?'Through '+p.controlThrough:'–'):`${e(p.level)}${p.orgRank?`, ${e(orgRank(p))}`:''}`)}</dl>
   <h2>Notes <span class="sub">${n.length||''}</span></h2>${noteForm()}${noteList(n,'player')}
   <h2>Details</h2><dl>${fld('Status',`<select data-avail="${i}" aria-label="Status">${[...new Set([...opts,st])].map(o=>opt(o,o,st)).join('')}</select>`)}
   ${p.team===US?fld('Wanted by',w.length?w.map(a=>link('teams',a,club[a].city)).join(', '):'Nobody yet'):fld('Our interest',e((D.interest[i]||{}).value||'Not rated'))}
   ${p.surplus?fld('Surplus value range',F.range(p.surplus)):''}
-  ${p.owed2026!=null?fld('Owed this season',money(p.owed2026)+(p.est?' <span class="sub">estimated</span>':'')):''}${hit||p.bat?fld('Bat speed',p.bat?`${p.bat[1]} mph <span class="sub">league ${p.bat[2]}</span>`:'<span class="sub">Not tracked</span>'):''}${p.hit?fld('Exit velocity',`${p.hit[0]} mph <span class="sub">league ${p.hit[1]}</span>`)+fld('Hard-hit rate',`${p.hit[2]}% <span class="sub">league ${p.hit[3]}%</span>`):''}
+  ${p.owed2026&&!paid(p)?fld('Owed this season',money(p.owed2026)+(p.est?' <span class="sub">estimated</span>':'')):''}${hit||p.bat?fld('Bat speed',p.bat?`${p.bat[1]} mph <span class="sub">league ${p.bat[2]}</span>`:'<span class="sub">Not tracked</span>'):''}${p.hit?fld('Exit velocity',`${p.hit[0]} mph <span class="sub">league ${p.hit[1]}</span>`)+fld('Hard-hit rate',`${p.hit[2]}% <span class="sub">league ${p.hit[3]}%</span>`):''}
   ${fld('40-man roster',p.forty?'On it':'Not on it')}${p.noTrade&&p.noTrade.includes(US)?fld('No-trade list','Can block a trade to us'):''}${p.stats?fld('This season',e(p.stats),1):''}</dl>
   ${tr.length?`<h2>Offers with ${e(last(p))}</h2><table><tbody>${tr.map(t=>`<tr><td>${link('trades',t.id,`${club[t.team].city}: ${swap(t)}`)}</td><td>${e(t.status)}</td></tr>`).join('')}</tbody></table>`:''}
   ${p.byYear.length?`<h2>Surplus value by year</h2><table><thead><tr><th>Year</th><th class="num">Wins</th><th class="num">Worth</th><th class="num">Salary</th><th class="num">Surplus</th></tr></thead><tbody>${p.byYear.map(y=>`<tr><td>${y.year}</td><td class="num">${y.war==null?'–':(+y.war).toFixed(1)}</td><td class="num">${money(y.value)}</td><td class="num">${money(y.salary)}${y.e?' <span class="sub">est.</span>':''}</td><td class="num">${money(y.value-y.salary)}</td></tr>`).join('')}${(d=>Math.abs(d)>=.05?`<tr><td colspan="4">Extra that buyers pay in July</td><td class="num">${nice(d)}</td></tr>`:'')(p.surplus?p.surplus.mid-p.byYear.reduce((n,y)=>n+y.value-y.salary,0):0)}${p.surplus?`<tr><td colspan="4"><b>Surplus value</b></td><td class="num"><b>${money(p.surplus.mid)}</b></td></tr>`:''}</tbody></table>`:''}`},
