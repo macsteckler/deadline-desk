@@ -80,16 +80,34 @@ dt{color:var(--mute);font-size:13px}dd{margin:0}
 .note .sub{display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
 .day{white-space:nowrap}
 .full{margin:16px 0;font-size:15px;line-height:22px}
+.mk{font-weight:400;font-size:13px;color:var(--navsub)}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act button{white-space:normal;height:auto;min-height:32px;padding:4px 10px;line-height:18px}.act button+button{margin-top:6px}
+#L td{padding:8px}.card{padding:12px 16px;margin-bottom:8px}h2{margin-bottom:8px}.bal,dl{margin-top:12px}
+summary{color:var(--link);cursor:pointer;margin-top:12px;width:max-content}
+#O{position:fixed;inset:0;z-index:8;background:rgba(26,34,51,.35);display:flex;justify-content:center;align-items:flex-start;padding:72px 16px 16px;overflow:auto}#O[hidden]{display:none}
+.box{background:var(--card);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:20px;width:100%;max-width:520px}.box .form{margin:0}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.side input{width:100%;margin-top:4px}.pick{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+#W{flex:1;min-height:0;display:flex}main{flex:1;min-width:0}
+#W nav{flex-direction:column;gap:4px;width:148px;flex:none;padding:16px 0 0 12px}#W nav button{text-align:left;border-radius:6px;padding:0 12px;height:36px;box-shadow:none}#W nav button:last-child{margin-top:auto;margin-bottom:16px}#W nav button[aria-current=page]{background:var(--tile);box-shadow:none;color:var(--brand)}
+#T{margin-left:24px}#A{top:50%;bottom:auto;transform:translateY(-50%)}#T{padding-right:210px}#toast{left:184px}
+.home #L{background:none;box-shadow:none}.home:not(.open) main{display:block;overflow:auto}.home:not(.open) #L{overflow:visible}.home:not(.open) #R{display:none}
+.hm{max-width:820px;margin:0 auto;padding-bottom:48px}.home.open .hm{padding-right:4px}.hm h1{margin:2px 0 12px;font-size:22px}.hm h2{margin:24px 0 8px}.hm ol{list-style:none;margin:0;padding:0}
+.mv{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:4px 16px;align-items:start;background:var(--card);border-radius:8px;box-shadow:var(--lift);padding:12px 16px;margin-bottom:8px;cursor:pointer}.mv.big{padding:20px}.mv.big .what>b{font-size:18px;line-height:24px}.mv.big .worth{font-size:18px}
+.mv .worth{text-align:right;white-space:nowrap}.mv .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;width:208px}.mv .act button{white-space:nowrap}.mv .act button+button{margin:0}.home.open .mv .act{grid-column:2/-1;width:auto;justify-content:flex-start}.home.open .mv .act [data-go]{display:none}
+.more{background:var(--card);border-radius:8px;box-shadow:var(--lift);overflow:hidden}.set{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px}.set>span{min-width:0}.set>span .sub{display:block}.set select{flex:none;width:150px}.set0{margin:-8px 0 16px}.more button b{white-space:nowrap}.more button{gap:16px;text-align:left}
+.more button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-radius:0;height:auto;min-height:44px;color:var(--ink);padding:0 16px}
+.nw{white-space:nowrap}.h1b{margin-top:28px!important}.ask{margin-top:24px}.rl{display:block;margin:-8px 0 12px;font-size:13px}.nq{margin:2px 0}.nq .sub{display:inline!important;white-space:nowrap}.hm .more button{padding:10px 16px}.more .sub{display:block}.more button>span{min-width:0}.home #back{display:inline-block;margin:0 0 8px}
 #R table{margin:-8px 0}
 #R td:first-child,#R th:first-child{padding-left:0}#R td:last-child,#R th:last-child{padding-right:0}
 #toast{position:fixed;left:24px;bottom:24px;background:var(--card);border-radius:8px;padding:12px 16px;display:flex;gap:16px;z-index:9;max-width:calc(100vw - 48px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 #toast button{background:none;border:0;padding:0;height:auto;color:var(--link)}
 #toast[hidden]{display:none}
 #back{display:none}
-.season{padding:16px 16px 4px}.season h2{margin:0 0 8px}.season dl{display:grid;grid-template-columns:repeat(7,auto);justify-content:space-between;gap:12px;margin:0}.season dd{margin:0}.season dt{white-space:nowrap}
+.season{padding:16px 16px 4px}.season h2{margin:0 0 8px}.season dl{display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;gap:12px;margin:0}.season dd{margin:0}.season dt{white-space:nowrap}
 .hist td{vertical-align:top}.hist td:first-child{width:30%}.hist td:last-child{width:18%}
-@media(max-width:1439px){.top{height:auto;padding:8px 24px;flex-wrap:wrap}#T{margin:0;flex-wrap:wrap}}
-@media(max-width:1439px){#L .c1 .av{display:none}}
+@media(max-width:1520px){.top{height:auto;padding:8px 24px;flex-wrap:wrap}#T{margin:0;flex-wrap:wrap}}
+@media(max-width:1520px){#L .c1 .av{display:none}}
+@media(max-width:1519px) and (min-width:821px){#L .x{display:none}}
 @media(max-width:1180px){
  main{display:block;overflow:auto;padding:12px 12px 0}#L,#R{overflow:visible}#L{border-radius:8px;margin-bottom:24px}#L th{top:0}.bar{position:static}
  body.rec #L{display:none}body:not(.rec) #R{display:none}
@@ -107,32 +125,37 @@ dt{color:var(--mute);font-size:13px}dd{margin:0}
  #L tbody tr.on{background:var(--sel)}#L tbody tr td,#L tbody tr:hover td,#L tbody tr.on td{padding:0;background:none}
  #L td.f{grid-column:1/-1}#L td.wl{text-align:left}#L td.f:empty{display:none}#L td.f::before{content:attr(data-l);color:var(--mute)}#L td.f+td.f{margin-top:4px}#L td.h{display:none}
  #L tbody tr td.c1:first-child{padding:0}#L td.c1{order:1}#L td.c2{order:2;text-align:right}#L td.f{order:3}
- .card{padding:16px}.row button{padding:0 12px}.row{gap:8px}input,select,textarea,#T select{font-size:16px;height:40px}.row label>*{font-size:16px}button{height:40px}button.a{min-height:28px}
+ #W{flex-direction:column-reverse}#W nav{flex-direction:row;width:auto;padding:0 4px;gap:0;background:var(--card);box-shadow:0 -1px 3px rgba(20,30,55,.12);z-index:2}#W nav button{text-align:center;height:52px;border-radius:0;padding:0 2px}#W nav button:last-child{margin:0}#W nav button[aria-current=page]{background:none;color:var(--link);box-shadow:inset 0 3px var(--link)}main{flex:1;min-height:0}
+ #A{transform:none}#T{margin-left:0;padding-right:0}#toast{bottom:64px;left:12px}
+ .mv,.mv.big{grid-template-columns:36px minmax(0,1fr) auto;padding:12px;gap:4px 12px}.mv .act,.home.open .mv .act{grid-column:1/-1;width:auto;justify-content:flex-start;margin-top:8px}.mv.big .what>b{font-size:16px}.mv.big .worth{font-size:16px}
+ .mv{position:relative}.mv .what{grid-column:2/-1}.mv .what>b{display:block;padding-right:104px}.mv .worth{position:absolute;top:12px;right:12px}.mv .what>:nth-child(2){padding-right:104px}
+ .act::before{display:none}#L td.f:has(>.one:only-child){display:flex;gap:4px}#L td.f>.one:only-child{flex:1;min-width:0}#T .vf{display:none}
+ #O{padding:12px}.box{padding:16px}.sides{grid-template-columns:1fr;gap:12px}.act{display:flex;gap:8px;flex-wrap:wrap}.act button{height:36px}.act button+button{margin:0}#L tr{padding:12px 16px!important}#L td.f+td.f{margin-top:0!important}
+ .card{padding:12px 16px}.row button{padding:0 12px}.row{gap:8px}input,select,textarea,#T select{font-size:16px;height:40px}.row label>*{font-size:16px}button{height:40px}button.a{min-height:28px}
  .bal{grid-template-columns:1fr}.said{grid-template-columns:minmax(0,1fr) auto}.said span{grid-column:1/-1}
 }
 </style></head><body>
-<header><div class="top"><b>Deadline Desk</b><div id="T"></div></div><nav id="N" aria-label="Main"></nav><div id="A"><button class="main" data-do="newnote">Add note</button><button class="main" data-do="newtrade">Add trade</button></div></header>
-<main id="M"><section id="L" aria-label="List"></section><section id="R" aria-label="Record"></section></main>
+<div id="O" hidden></div><header><div class="top"><b>Deadline Desk</b><div id="T"></div></div><div id="A"><button class="main" data-do="newnote">Add note</button><button class="main" data-do="newtrade">Add trade</button></div></header>
+<div id="W"><nav id="N" aria-label="Main"></nav><main id="M"><section id="L" aria-label="List"></section><section id="R" aria-label="Record"></section></main></div>
 <div id="toast" role="status" hidden></div>
 <datalist id="dl"></datalist>
 <script>
 const __mods={},__cache={};function __def(n,f){__mods[n]=f}
 function __req(n){if(__cache[n])return __cache[n];const e=__cache[n]={};__mods[n](e,__req);return e}
+const SET = { salary: 10, ours: 50, chance: 2, fair: 1.5, price: 5, rental: 1 };
 __def("@/finder.js", function (__exp, __req) {
 // How Deadline Desk finds trades, judges the chance of a yes, and picks the set that works best together.
 // Plain functions, no Vue. In Release 1 this runs in Rails after the nightly model run and after any note, offer or plan change.
-const { OUR_CLUB, PUBLIC_TOLERANCE, BAND_CUT, ADDS_WINS, STAR_SHARE, WEIGHTS, r1, sum, winsNow, winsAdded, keepValue, isRental, isFirm, priceKnown, leastFor, samePlayers, PRICE_CHECK, meetsAsk, namedAll, splitsPrice, eligible, committed, salaryLeft, wantedBy, refusedAt, worthIt, noSpot, rawScore } = __req("@/rules.js");
+const { OUR_CLUB, BAND_CUT, ADDS_WINS, STAR_SHARE, WEIGHTS, r1, sum, winsNow, winsAdded, keepValue, isRental, isFirm, priceKnown, leastFor, samePlayers, meetsAsk, namedAll, splitsPrice, eligible, committed, salaryLeft, wantedBy, refusedAt, worthIt, noSpot, rawScore } = __req("@/rules.js");
 
-const TRUST = 0.5; // how much of a gap between our value and market value we count when ranking; R&D sets it from past deadlines
 const NET_STEP = 0.8; // $M on market value before a trade looks clearly good or bad to them
 const SOON = 2027; // a selling club wants players it will still have after this
-const REAL_CHANCE = 2; // Low or better. A Long shot doesn't count as filling a need
 const TOP_START = 4; // the rules never start a trade at Likely; only staff can say that
 /** Compares two lists of numbers, first difference wins. */
 const lex = (a, b) => { for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-9) return a[i] - b[i]; return 0; };
 
 /** Value for ranking: halfway between our value and market value. */
-const steady = (value, publicForUs) => r1(publicForUs + (value - publicForUs) * TRUST);
+const steady = (value, publicForUs) => r1(publicForUs + (value - publicForUs) * (SET.ours / 100));
 
 /** Every open, confirmed need a group of players fills, in the plan's order, with the wins it adds there. */
 function needsMet(theirs, plan, all, ours = []) {
@@ -212,16 +235,16 @@ function findTrades(s, abbr) {
     const before = live.filter(o => o.theirs.every(id => T.ids.includes(id))), noes = live.filter(o => o.declinedAt && o.theirs.some(id => T.ids.includes(id)));
     const known = T.list.every(p => priceKnown(s, p.id)), mine = [], least = ask ? leastFor(ask, sendable, T.pub) : null, from = [out.length, holes.length];
     for (const O of ourSets) {
-      const net = r1(O.pub - T.pub), near = Math.abs(net) <= PUBLIC_TOLERANCE;
+      const net = r1(O.pub - T.pub), near = Math.abs(net) <= SET.fair;
       const met = !!ask && meetsAsk(O.list, ask), exact = met && namedAll(O.list, ask);
       if (usNow + T.forty - O.forty > usMax || club.forty + O.forty - T.forty > themMax) continue;
       if (r1(T.owed - O.owed) > left || (plan.rules.noRentalForTop10 && T.rental && O.top10)) continue;
-      const value = r1(T.mid - O.mid), rank = steady(value, -net), short = r1(Math.max(0, Math.abs(net) - PUBLIC_TOLERANCE) + Math.max(0, -value - BAND_CUT)), liked = O.ids.some(id => wanted.has(id));
-      if (!miss || (miss.liked !== liked ? liked : short < miss.short || (short === miss.short && rank > miss.rank))) miss = { team: abbr, theirs: T.ids, ours: O.ids, likelihood: 1, liked, short, rank, gap: Math.max(0, r1(Math.abs(net) - PUBLIC_TOLERANCE)), theirNet: net };
+      const value = r1(T.mid - O.mid), rank = steady(value, -net), short = r1(Math.max(0, Math.abs(net) - SET.fair) + Math.max(0, -value - BAND_CUT)), liked = O.ids.some(id => wanted.has(id));
+      if (!miss || (miss.liked !== liked ? liked : short < miss.short || (short === miss.short && rank > miss.rank))) miss = { team: abbr, theirs: T.ids, ours: O.ids, likelihood: 1, liked, short, rank, gap: Math.max(0, r1(Math.abs(net) - SET.fair)), theirNet: net };
       // Unless they named every player we'd send, meeting a price can't cost them more than market value allows.
-      if (ask ? !(met && (exact || samePlayers(O.ids, least) || (named ? net >= -PUBLIC_TOLERANCE : near))) : !near) continue;
+      if (ask ? !(met && (exact || samePlayers(O.ids, least) || (named ? net >= -SET.fair : near))) : !near) continue;
       const gain = r1(T.keep - O.keep), needs = needsMet(T.list, plan, s.players, O.list);
-      if (!worthIt(value, needs[0], gain, needs.length ? null : stuckIn(T, O)) || rank < -PUBLIC_TOLERANCE) continue;
+      if (!worthIt(value, needs[0], gain, needs.length ? null : stuckIn(T, O)) || rank < -SET.fair) continue;
       // They said no to this much already, so the same or less gets the same answer.
       const over = before.find(o => o.declinedAt && O.pub <= o.pub + 1e-9), held = before.find(o => !o.declinedAt && O.pub < o.pub - 1e-9);
       const c = chanceOf({ s, club, depth, theirs: T.list, ours: O.list, net, met, exact, no: noes.length > 0, held, asked: O.ids.filter(id => wanted.has(id) && !(met && (ask.playerIds || []).includes(id))) }); // a man named in the price counts once
@@ -237,7 +260,7 @@ function findTrades(s, abbr) {
     // Their price is met without anyone extra, so we don't offer more than they asked for.
     if (mine.some(m => samePlayers(m.ours, least))) for (const [i, l] of [out, holes].entries()) l.push(...l.splice(from[i]).filter(m => samePlayers(m.ours, least)));
     // They'd move him but haven't said for what, and a trade that looks fair to them would put us far ahead. That's more likely a mistake in the values than a bargain, so his price comes first.
-    if (!known && mine.some(m => m.open && m.value > PRICE_CHECK)) { for (const m of mine) m.early = true; if (T.ids.length === 1) waiting.add(T.ids[0]); }
+    if (!known && mine.some(m => m.open && m.value > SET.price)) { for (const m of mine) m.early = true; if (T.ids.length === 1) waiting.add(T.ids[0]); }
   }
   // Adding a teammate to the deal doesn't get around that.
   for (const m of [...out, ...holes]) if (m.theirs.some(id => waiting.has(id))) m.early = true;
@@ -248,7 +271,7 @@ function findTrades(s, abbr) {
 /* ---------- the best set of trades ---------- */
 /** What a trade pays, compared left to right: each need it fills with a real chance of a yes, in the plan's order; then value × chance;
  * then the version that leaves players in our other offers alone and sends fewer of them. */
-const payOf = (m, needs) => [...needs.map(n => (m.likelihood >= REAL_CHANCE && m.needs.some(x => x.need.label === n.label) ? 1 : 0)), rawScore(m.rank, m.likelihood), -(m.busy || 0), -m.ours.length - m.theirs.length];
+const payOf = (m, needs) => [...needs.map(n => (m.likelihood >= SET.chance && m.needs.some(x => x.need.label === n.label) ? 1 : 0)), rawScore(m.rank, m.likelihood), -(m.busy || 0), -m.ours.length - m.theirs.length];
 /** Best first: needs, then a trade that doesn't open one, then value. */
 const byPay = needs => (a, b) => { const x = payOf(a, needs), y = payOf(b, needs), k = needs.length; return lex(y.slice(0, k), x.slice(0, k)) || !!a.opens - !!b.opens || lex(y.slice(k), x.slice(k)); };
 /** The spots we need that a trade touches, coming or going, and the spots our big leaguers would leave. */
@@ -352,10 +375,10 @@ function bestPlan(trades, sales, needs, room, byId) {
   return best;
 }
 
-__exp.TRUST = TRUST;
+Object.defineProperty(__exp, 'TRUST', { get: () => (SET.ours / 100) });
 __exp.NET_STEP = NET_STEP;
 __exp.SOON = SOON;
-__exp.REAL_CHANCE = REAL_CHANCE;
+Object.defineProperty(__exp, 'REAL_CHANCE', { get: () => SET.chance });
 __exp.TOP_START = TOP_START;
 __exp.steady = steady;
 __exp.needsMet = needsMet;
@@ -451,7 +474,6 @@ const { list, day, stampOf } = __req("@/format.js");
 const LEVELS = ['Not set', 'Long shot', 'Low', 'Medium', 'High', 'Likely'];
 const WEIGHTS = [0, 0.10, 0.25, 0.50, 0.75, 0.90]; // starting assumption; Acquisitions confirms
 const BAND_CUT = 1.5; // $M; starting assumption for R&D to test
-const PUBLIC_TOLERANCE = 1.5; // $M; R&D sets this
 const VALUE_GAP = 2.0; // $M; how far our value can sit from the market value before we say so
 const OUR_CLUB = 'WSH';
 
@@ -530,7 +552,6 @@ function meetsAsk(ours, ask) {
   return ours.some(p => !(ask.playerIds || []).includes(p.id) && p.orgRank != null && p.orgRank <= ask.prospectTop);
 }
 
-const PRICE_CHECK = 5.0; // $M; ahead by more than this with no price from his club, and we ask before we recommend it. Starting assumption for R&D to test
 /** His club has told us what he'd cost: it named a price we can check, or sent us an offer with him in it. */
 const priceNamed = (s, id) => !!(s.asks[id] && isFirm(s.asks[id])) || (s.trades || []).some(t => t.offers.some(o => o.kind === 'theirs' && o.theirs.includes(id)));
 /** Enough to go on: his club has named a price, or our staff put a market value on him by hand. */
@@ -543,7 +564,7 @@ function leastFor(ask, movable, theirPub) {
   const pick = movable.filter(p => !(ask.playerIds || []).includes(p.id) && p.orgRank != null && p.orgRank <= ask.prospectTop).sort((a, b) => pub(b) - pub(a))[0];
   if (!pick || named.some(p => !p)) return null;
   const list = [...named, pick];
-  return meetsAsk(list, ask) && r1(sum(list, pub) - theirPub) < -PUBLIC_TOLERANCE ? list.map(p => p.id) : null;
+  return meetsAsk(list, ask) && r1(sum(list, pub) - theirPub) < -SET.fair ? list.map(p => p.id) : null;
 }
 const samePlayers = (a, b) => !!a && !!b && a.length === b.length && a.every(x => b.includes(x));
 
@@ -648,7 +669,7 @@ const STAR_SHARE = 0.5; // the best player we send is worth at least half of the
 const TOP_LIST = 30;
 function askAbout(s, team) {
   const club = s.teams.find(t => t.abbr === team), short = p => s.plan.lean !== 'Lean sell' && p.level === 'MLB' && s.plan.needs.some(n => n.source === 'confirmed' && !n.filledBy && n.positions.includes(p.pos)); // don't open a hole to fill one
-  const sets = combos(eligible(s, team, 'ours').filter(p => !short(p)), 3).map(tally), pub = p => p.publicMid || 0, near = (a, b) => Math.abs(r1(a - b)) <= PUBLIC_TOLERANCE;
+  const sets = combos(eligible(s, team, 'ours').filter(p => !short(p)), 3).map(tally), pub = p => p.publicMid || 0, near = (a, b) => Math.abs(r1(a - b)) <= SET.fair;
   const fresh = s.players.filter(p => p.team === team && p.surplus && !s.availability[p.id] && !s.interest[p.id] && !leftOut(s, p.id, team) && !(p.noTrade || []).includes(OUR_CLUB));
   const price = p => sets.filter(o => near(o.pub, pub(p)) && Math.max(...o.list.map(pub)) >= pub(p) * STAR_SHARE && bandOf(p.surplus.mid - o.mid) !== 'overpay' && !planProblems([p], o.list, s.plan).length)
     .sort((a, b) => a.list.length - b.list.length || Math.abs(a.pub - pub(p)) - Math.abs(b.pub - pub(p)))[0];
@@ -742,7 +763,7 @@ const isOld = (note, now) => (new Date(now) - new Date(note.at)) / DAY > 21;
 __exp.LEVELS = LEVELS;
 __exp.WEIGHTS = WEIGHTS;
 __exp.BAND_CUT = BAND_CUT;
-__exp.PUBLIC_TOLERANCE = PUBLIC_TOLERANCE;
+Object.defineProperty(__exp, 'PUBLIC_TOLERANCE', { get: () => SET.fair });
 __exp.VALUE_GAP = VALUE_GAP;
 __exp.OUR_CLUB = OUR_CLUB;
 __exp.r1 = r1;
@@ -768,7 +789,7 @@ __exp.needFilled = needFilled;
 __exp.rawScore = rawScore;
 __exp.isFirm = isFirm;
 __exp.meetsAsk = meetsAsk;
-__exp.PRICE_CHECK = PRICE_CHECK;
+Object.defineProperty(__exp, 'PRICE_CHECK', { get: () => SET.price });
 __exp.priceNamed = priceNamed;
 __exp.priceKnown = priceKnown;
 __exp.leastFor = leastFor;
@@ -825,21 +846,21 @@ function seed(){
   let id=100;for(const [n,by,at,t] of own){const i=idOf(n),p=byId[i];if(!p)continue;notes.push({id:id++,team:US,types:['Our view'],text:t||(p.bat?`Bat speed is ${p.bat[1]} mph against a league average of ${p.bat[2]}.`:'Send me video before we make an offer.'),playerIds:[i],at,by,who:'',how:''})}
   for(const [x,by,at,t] of [['CF','GM','2026-07-20T09:10','Young is getting on base at .285. Center field is our first need.'],['RP','Director','2026-07-21T11:25','Lord and Poulin are both hurt, so we need bullpen help.'],['3B','GM','2026-07-20T09:20','Staying with Vivas at third. He is getting on base at .321.'],['2B','Director','2026-07-20T13:40','Nuñez is getting on base at .331. Second base is not a need.'],['C','GM','2026-07-21T08:15','Giving Ford, 23, time to play. Not looking for a catcher.']])notes.push({id:id++,team:US,pos:x,types:['Our view'],text:t,playerIds:named(t),at,by,who:'',how:''});
   return {now:D.now,notes,avail:D.availability,asks:D.asks,next:{
-    MIN:{text:'Call back on Ryan now the weekend series is over',due:'2026-07-21',by:'Director'},
+    MIN:{text:'Call back on Ryan now the weekend series is over',due:'',by:'Director'},
     BAL:{text:'Answer their offer for Griffin, or send our counter',due:'2026-07-22T15:00',by:'GM'},
-    AZ:{text:'Answer their offer for García',due:'2026-07-22',by:'Director'},
-    CIN:{text:'Ask if they have looked at House for Lodolo',due:'2026-07-22',by:'Director'},
-    TOR:{text:'Decide if we send the Varsho offer',due:'2026-07-23',by:'Director'},
-    DET:{text:'Withdraw the Mize offer once the Mets say yes',due:'2026-07-22',by:'Director'},
-    NYM:{text:'Offer Perales for Peralta before we answer Baltimore',due:'2026-07-22',by:'Director'},
-    CHC:{text:'Find out who they would send for Griffin',due:'2026-07-24',by:'Pro scout'},
-    LAA:{text:'Ask what near-ready means to them on Detmers',due:'2026-07-24',by:'Director'},
-    KC:{text:'Ask which of our pitchers they like for Thomas',due:'2026-07-25',by:'Director'}},
+    AZ:{text:'Answer their offer for García',due:'',by:'Director'},
+    CIN:{text:'Ask if they have looked at House for Lodolo',due:'',by:'Director'},
+    TOR:{text:'Decide if we send the Varsho offer',due:'',by:'Director'},
+    DET:{text:'Withdraw the Mize offer once the Mets say yes',due:'',by:'Director'},
+    NYM:{text:'Offer Perales for Peralta before we answer Baltimore',due:'',by:'Director'},
+    CHC:{text:'Find out who they would send for Griffin',due:'',by:'Pro scout'},
+    LAA:{text:'Ask what near-ready means to them on Detmers',due:'',by:'Director'},
+    KC:{text:'Ask which of our pitchers they like for Thomas',due:'',by:'Director'}},
    trades:D.trades.flatMap(t=>t.offers.map(o=>({id:t.id*10+o.number,team:t.team,theirs:o.theirs,ours:o.ours,from:o.kind==='theirs'?'Them':'Us',status:t.status==='Declined'?'Declined':o.kind==='theirs'?'Waiting on us':o.sentAt?'Waiting on them':'Not sent',due:o.answerBy||'',at:o.at,chance:o.likelihood||0}))),lean:D.plan.lean,needs:firstNeeds()}}
 /** Our needs, most important first, one position each. Leadership sets them on Our team. */
 function firstNeeds(){return D.plan.needs.filter(n=>n.source==='confirmed').sort((a,b)=>a.priority-b.priority).map(n=>n.positions[0])}
 const POSN={C:'catcher','1B':'first base','2B':'second base','3B':'third base',SS:'shortstop',LF:'left field',CF:'center field',RF:'right field',DH:'designated hitter',SP:'starting pitching',RP:'bullpen'};
-const KEY='trade-desk-2';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}
+const KEY='trade-desk-3';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}
 /** Saved work from an older version, or half-saved work, must not break the page. */
 const sound=s=>{try{const ids=l=>Array.isArray(l)&&l.every(i=>byId[i]);return !!s&&typeof s.now==='string'&&(!s.needs||Array.isArray(s.needs)&&s.needs.every(p=>POSN[p]))&&['Lean buy','Both','Lean sell'].includes(s.lean)&&Array.isArray(s.notes)&&s.notes.length>0&&s.notes.every(n=>typeof n.at==='string'&&typeof n.text==='string'&&(n.team===US||club[n.team])&&(!n.pos||POSN[n.pos])&&Array.isArray(n.types)&&ids(n.playerIds))&&Array.isArray(s.trades)&&s.trades.every(t=>club[t.team]&&typeof t.at==='string'&&ids(t.theirs)&&ids(t.ours))&&['next','avail','asks'].every(k=>s[k]&&typeof s[k]==='object')&&Object.entries(s.next).every(([a,n])=>club[a]&&n&&typeof n.due==='string')}catch(_){return false}};
 if(!sound(S))S=seed();if(!S.needs)S.needs=firstNeeds();
@@ -874,7 +895,7 @@ const agreed=()=>S.trades.filter(t=>t.status==='Agreed');
 /** The plan as it stands: the lean the GM set, and any need an agreed trade has already filled. */
 function plan(){const p={...D.plan,lean:S.lean,needs:S.needs.map((x,i)=>({label:POSN[x],positions:[x],priority:i+1,source:'confirmed'}))},got=new Set(agreed().flatMap(t=>Find.needsMet(P(t.theirs),p,D.players,P(t.ours)).map(x=>x.need.label)));return {...p,needs:p.needs.map(n=>got.has(n.label)?{...n,filledBy:1}:n)}}
 let best=null,found=null,brd=null;
-function state(){return {...D,byId,plan:plan(),notes:S.notes,availability:S.avail,asks:S.asks,market:{},trades:S.trades.filter(t=>both(t)&&!/^(Countered|Withdrawn|Closed)$/.test(t.status)).map(t=>({id:t.id,team:t.team,status:t.status==='Agreed'?'Accepted':t.status==='Declined'?'Declined':'Open',offers:[{number:1,kind:t.from==='Them'?'theirs':'ours',theirs:t.theirs,ours:t.ours,at:t.at,likelihood:t.chance,sentAt:t.status==='Not sent'?null:t.at,declinedAt:t.status==='Declined'?t.at:null}]}))}}
+function state(){useRules();return {...D,byId,plan:plan(),notes:S.notes,availability:S.avail,asks:S.asks,market:{},trades:S.trades.filter(t=>both(t)&&!/^(Countered|Withdrawn|Closed)$/.test(t.status)).map(t=>({id:t.id,team:t.team,status:t.status==='Agreed'?'Accepted':t.status==='Declined'?'Declined':'Open',offers:[{number:1,kind:t.from==='Them'?'theirs':'ours',theirs:t.theirs,ours:t.ours,at:t.at,likelihood:t.chance,sentAt:t.status==='Not sent'?null:t.at,declinedAt:t.status==='Declined'?t.at:null}]}))}}
 const keyOf=(a,x)=>Rules.sideKey(a,x.theirs,x.ours),same=(a,b)=>keyOf('',a)===keyOf('',b);
 /** Everything the ranking needs to know about one trade. */
 function weigh(a,x,chance,s){const T=P(x.theirs),O=P(x.ours),pl=s.plan,needs=Find.needsMet(T,pl,D.players,O),value=Rules.valueToUs(T,O),net=Rules.publicNetForThem(T,O),rank=Find.steady(value,-net),need=needs[0]?needs[0].need:null;
@@ -914,7 +935,7 @@ function board(){
 const theirWord=a=>/^(NY|LA|Chicago) |^Athletics$/.test(club[a].city)||/s$/.test(club[a].city)?club[a].city+'’':club[a].city+'’s',say=a=>/^(NY|LA|Chicago) |^Athletics$/.test(club[a].city)?'say':'says';
 const than=n=>`$${Math.abs(n).toFixed(1)}M`;
 /** Someone we would get whose results this year don't match his value, until a scout has looked. */
-const scout=p=>{const m=/^([\d.]+) ERA.*?([\d.]+) innings/.exec(p.stats||'');return m&&+m[1]>=5&&+m[2]>=20&&p.surplus&&p.surplus.mid>=3?`Scout check: ${last(p)}, ${m[1]} ERA${+m[2]<50?` in ${Math.floor(m[2])} innings`:''}`:''};
+const scout=p=>{const m=/^([\d.]+) ERA.*?([\d.]+) innings/.exec(p.stats||'');return m&&+m[1]>=5&&+m[2]>=20&&p.surplus&&p.surplus.mid>=3?`${last(p)} has a ${m[1]} ERA${+m[2]<50?` in ${Math.floor(m[2])} innings`:''}`:''};
 /** What stops a trade, or another team's claim on the same players. */
 function clash(t){const done=agreed().filter(x=>x.id!==t.id),out=[];for(const x of done){const l=[...t.theirs,...t.ours].filter(i=>[...x.theirs,...x.ours].includes(i));if(l.length)out.push(`${names(l)} already in our ${club[x.team].city} trade`)}
   const by={};for(const i of t.ours){const l=[...new Set(S.trades.filter(x=>x.id!==t.id&&x.team!==t.team&&x.from==='Us'&&/^(Not sent|Waiting on them)$/.test(x.status)&&x.ours.includes(i)).map(x=>club[x.team].city))];if(l.length)(by[F.list(l)]=by[F.list(l)]||[]).push(i)}
@@ -931,12 +952,12 @@ function recs(){const B=bests();if(recFor===B)return recMemo;recFor=B;const out=
   for(const t of out1){const hit=[...t.theirs,...t.ours].filter(i=>done.has(i));if(hit.length)pull(t,clash(t).slice(0,1))}
   /* the set, in order. An offer another team holds for the same players comes back first. */
   for(const m of G.list){const a=m.team,c=club[a],{off,sent}=offers(a),sale=k&&m===k.sale;
-    for(const t of out1){const hit=t.team!==a&&t.ours.filter(i=>m.ours.includes(i));if(hit&&hit.length)pull(t,[...(k&&m!==k.swap?[`After ${club[k.swap.team].city} ${say(k.swap.team)} yes`]:[]),`${names(hit)} ${hit.length>1?'are':'is'} in the ${c.city} trade`])}
-    used.add(a);const out=sent&&same(sent,m),flags=out?[]:dueFlag(off);if(sale)flags.push(out?`Sent before ${club[k.swap.team].city} said yes`:`Only after ${club[k.swap.team].city} ${say(k.swap.team)} yes`);
+    for(const t of out1){const hit=t.team!==a&&t.ours.filter(i=>m.ours.includes(i));if(hit&&hit.length)pull(t,[`${names(hit)} ${hit.length>1?'are':'is'} in the ${c.city} trade`])}
+    used.add(a);const out=sent&&same(sent,m),flags=out?[]:dueFlag(off);if(sale)flags.push(`${names([k.into])} would replace ${names([k.out])}`);
     const title=off&&!out?(same(off,m)?`Accept ${theirWord(a)} offer: ${swap(m)}`:`Counter ${c.city}: ${swap(m)}`):out?`Follow up with ${c.city}: ${swap(m)}`:`Offer ${c.city} ${names(m.ours)} for ${names(m.theirs)}`;
     flags.push(...facts(m));if(off&&!out&&!same(off,m)){const i=m.ours.filter(x=>!off.ours.includes(x)),o=off.ours.filter(x=>!m.ours.includes(x));if(i.length&&o.length&&same({...off,ours:[]},{...m,ours:[]}))flags.push(`${names(i)} instead of ${names(o)}`)}
     const nx=G.no[a],keep=k?names([k.out]):'';
-    const was=out&&S.trades.filter(t=>t.talk===sent.talk&&t.from==='Them'&&t.status==='Countered').pop(),alt=off||was,ov=alt&&!same(alt,m)&&!alt.theirs.concat(alt.ours).some(i=>done.has(i))?val(alt.theirs,alt.ours):-1,after=off&&same(off,m)?'':ov>=0?`${off?'Take':'Go back to'} their offer, ${nice(ov)}`:nx?`${sale||!keep?'':`Keep ${e(keep)} and call`}${sale||!keep?'Call':''} ${link('recs',nx.team,club[nx.team].city)} about ${e(names(nx.theirs))}`:keep?`Keep ${e(keep)}`:m.ours.some(i=>byId[i].level==='MLB')?`Keep ${e(names(m.ours.filter(i=>byId[i].level==='MLB')))}`:'';
+    const was=out&&S.trades.filter(t=>t.talk===sent.talk&&t.from==='Them'&&t.status==='Countered').pop(),alt=off||was,ov=alt&&!same(alt,m)&&!alt.theirs.concat(alt.ours).some(i=>done.has(i))?val(alt.theirs,alt.ours):-1,after=off&&same(off,m)?'':ov>=0?`Their offer, ${nice(ov)}`:nx?`${e(names(nx.theirs))} from ${link('recs',nx.team,club[nx.team].city)}`:keep?`Keep ${e(keep)}`:m.ours.some(i=>byId[i].level==='MLB')?`Keep ${e(names(m.ours.filter(i=>byId[i].level==='MLB')))}`:'';
     put(a,m,{g:0,step:++step,title,flags,need:m.need&&m.need.label,due:!out&&off&&off.due||'',after,sale})}
   const backs=Object.entries(G.no).filter(([,y])=>y).map(([a,y])=>[y.team,a,y]);
   for(const c of clubs){const a=c.abbr;if(used.has(a)||agreed().some(t=>t.team===a))continue;
@@ -1003,6 +1024,8 @@ function nextFor(t){if(shut(t)||t.status==='Agreed')return '';
   if(ui.hold&&ui.hold.id===t.id){const l=early(t);if(l.length)return `<div class="row" id="hold"><span class="late">${l.map(e).join('. ')}</span><button data-do="anyway">${ui.hold.v==='Agreed'?'Mark agreed anyway':'Send anyway'}</button><button class="main" data-do="hold">Not yet</button></div>`}
   const ours=S.trades.find(x=>x.talk===t.talk&&x.from==='Us'&&x.id!==t.id&&!shut(x));
   return `<div class="row">${t.status==='Not sent'?'<button class="main" data-do="sent">Mark sent</button>':t.from==='Them'?(ours?`<button class="main" data-go="trades:${ours.id}">Open our counter</button>`:'<button class="main" data-do="counter">Counter</button>'):'<button class="main" data-do="theircounter">Log their counter</button>'}</div>`}
+/** Lesser numbers, folded until someone wants them. */
+const more=l=>`<details data-more${ui.more?' open':''}><summary>More numbers</summary><dl>${l}</dl></details>`;
 /** What each side adds up to, drawn to one scale. */
 function balance(t){const w=l=>P(l).reduce((n,p)=>n+(p.surplus?p.surplus.mid:0),0),g=w(t.theirs),o=w(t.ours),m=Math.max(g,o,1),bar=(n,c)=>`<i class="${c}" style="width:${Math.max(0,n/m*100).toFixed(1)}%"></i>`;
   return `<div class="bal"><div><div class="fig">${tone(val(t.theirs,t.ours))}</div><div class="sub">Value to us</div></div><div class="bars"><span>We get</span>${bar(g,'get')}<span>${money(g)}</span><span>We give</span>${bar(o,'')}<span>${money(o)}</span></div></div>`}
@@ -1016,14 +1039,13 @@ const link=(k,id,t)=>`<button class="a" data-go="${k}:${id}">${e(t)}</button>`;
 function linked(n){let h=e(n.text);for(const p of P(n.playerIds)){const nm=[p.name,last(p),bare(p)].map(e);for(const x of nm){const i=h.indexOf(x);if(i>=0&&!h.slice(0,i).match(/<[^>]*$/)){h=h.slice(0,i)+`<button class="a" data-go="players:${p.id}">${x}</button>`+h.slice(i+x.length);break}}}return h}
 
 /* ---------- lists ---------- */
-const ui={tab:'recs',id:{recs:null,team:null,teams:null,players:null,trades:null,notes:null},sort:{recs:['n',1],team:['need',1],teams:['due',1],players:['note',-1],trades:['due',1],notes:['at',-1]},kind:'',from:'',q:'',own:'',view:'notes',pos:'',tv:'open',cap:150,edit:null,note:null};
+const ui={tab:'recs',id:{recs:null,team:null,teams:null,players:null,trades:null},sort:{recs:['n',1],team:['need',1],teams:['trade',-1],players:['note',-1],trades:['due',1]},q:'',own:'',view:'notes',pos:'',tv:'open',cap:150,edit:null,note:null};
 const COL={
  team:[['pos','Position','23%','c1'],['rank','Rank of 30','15%','c2 num'],['who','Players','24%','f'],['wins','Wins left','12%','f num wl'],['need','Need','26%','f']],
- recs:[['n','#','6%','h num'],['title','Recommended','31%','c1'],['need','Fills','14%','f'],['value','Value to us','13%','c2 num'],['chance','Chance','12%','f'],['flags','Heads up','24%','f']],
- teams:[['club','Team','20%','c1'],['due','Next step','23%','f'],['note','Last note','22%','f'],['trade','Best trade','23%','f'],['chance','Chance','12%','f']],
+ recs:[['n','#','6%','h num'],['title','Recommended','34%','c1'],['value','Value to us','12%','c2 num'],['chance','Chance','11%','f'],['flags','Heads up','23%','f'],['act','','14%','f act']],
+ teams:[['club','Team','17%','c1'],['due','Next step','25%','f'],['note','Last note','18%','f x'],['trade','Best trade','16%','f'],['v','Value','12%','h num'],['chance','Chance','12%','c2']],
  players:[['name','Player','25%','c1'],['pos','Pos','7%','h'],['worth','Surplus','12%','c2 num'],['status','Status','15%','f'],['note','Last note','41%','f']],
- trades:[['club','Team','20%','c1'],['get','We get','15%','f'],['give','We give','17%','f'],['value','Value to us','12%','c2 num'],['due','Status','17%','f'],['at','Last change','19%','f']],
- notes:[['about','About','26%','c1'],['text','Note','38%','f'],['by','From','19%','f'],['at','When','17%','c2 day']]};
+ trades:[['club','Team','20%','c1'],['get','We get','15%','f'],['give','We give','17%','f'],['value','Value to us','12%','c2 num'],['due','Status','17%','f'],['at','Last change','19%','f']]};
 const POS=['C','1B','2B','3B','SS','LF','CF','RF','OF','DH','SP','RP'];
 /** The best trade with a team, or its live offer when we have nothing better, and where that ranks among the teams:
  * realistic gains by average value × chance, then long shots, losing trades, players to ask about, and teams with nothing. */
@@ -1044,31 +1066,25 @@ function rows(){
   else if(ui.tab==='team'){r=Object.values(depth()).filter(x=>hit(POSN[x.id]+' '+x.id+' '+x.l.map(p=>p.name).join(' ')));const v=x=>k==='pos'?POS.indexOf(x.id):k==='rank'?x.rank:k==='who'?(x.l[0]?last(x.l[0]):'~'):k==='wins'?x.w:x.need||100-x.rank;r.sort((a,b)=>d*z(v(a),v(b))||POS.indexOf(a.id)-POS.indexOf(b.id))}
   else if(ui.tab==='teams'){
     r=clubs.map(c=>({id:c.abbr,c,n:newest(notesOf.club(c.abbr)),s:S.next[c.abbr],...bestWith(c.abbr)})).filter(x=>(hit(full(x.id)+' '+club[x.id].city+' '+x.id)||x.n.some(n=>hit(n.text)))&&(!ui.own||x.s&&x.s.by===ui.own));
-    const v=x=>k==='club'?full(x.id):k==='due'?(x.s?x.s.due.padEnd(16,'~'):'~'+String(9000-x.rank).padStart(9,'0')):k==='note'?(x.n[0]?x.n[0].at:''):k==='chance'?(x.b&&!x.b.idea?x.b.chance||0:x.b?-1:-2):x.rank;r.sort((a,b)=>d*z(v(a),v(b)))}
+    const v=x=>k==='club'?full(x.id):k==='due'?(x.s?x.s.due.padEnd(16,'~'):'~'+String(9000-x.rank).padStart(9,'0')):k==='note'?(x.n[0]?x.n[0].at:''):k==='chance'?(x.b&&!x.b.idea?x.b.chance||0:x.b?-1:-2):k==='v'?(x.b&&!x.b.idea?x.b.v:-999):x.rank;r.sort((a,b)=>d*z(v(a),v(b)))}
   else if(ui.tab==='players'){
     const V={notes:p=>N.has(p.id),ours:p=>p.team===US&&p.surplus,avail:p=>p.team!==US&&['Trade block','Listening'].includes(status(p)),all:()=>1},N=new Set(S.notes.flatMap(n=>n.playerIds));
     r=D.players.filter(p=>(q?1:V[ui.view](p))&&(!ui.pos||p.pos===ui.pos)&&hit(p.name+' '+p.team+' '+full(p.team)+' '+club[p.team].city)).map(p=>({id:p.id,p,n:N.has(p.id)?(l=>[about(p,l),...l.slice(1)])(newest(notesOf.player(p.id))):[]}));
     const v=x=>k==='name'?last(x.p):k==='pos'?POS.indexOf(x.p.pos):k==='worth'?(x.p.surplus?x.p.surplus.mid:-999):k==='status'?status(x.p):(x.n[0]?x.n[0].at:'');r.sort((a,b)=>d*z(v(a),v(b))||(b.p.surplus?.mid??-99)-(a.p.surplus?.mid??-99))}
-  else if(ui.tab==='notes'){r=S.notes.filter(n=>(!ui.kind||kindOf(n)===ui.kind)&&(!ui.from||n.by===ui.from)&&hit([n.text,n.by,n.who,n.pos?POSN[n.pos]+' '+n.pos:n.team===US?'internal':full(n.team)+' '+club[n.team].city+' '+n.team,...P(n.playerIds).map(p=>p.name)].join(' '))).map(n=>({id:n.id,n}));
-    const v=x=>k==='about'?subject(x.n):k==='text'?x.n.text:k==='by'?x.n.by:x.n.at;r.sort((a,b)=>d*z(v(a),v(b))||b.n.at.localeCompare(a.n.at)||b.id-a.id)}
   else{r=S.trades.filter(t=>(ui.tv==='all'||!shut(t))&&hit(full(t.team)+' '+club[t.team].city+' '+t.team+' '+P([...t.theirs,...t.ours]).map(p=>p.name).join(' '))).map(t=>({id:t.id,t,v:val(t.theirs,t.ours)}));
     const O=STAT,v=x=>k==='club'?full(x.t.team):k==='get'?names(x.t.theirs):k==='give'?names(x.t.ours):k==='value'?x.v:k==='at'?lastChange(x.t).at:O.indexOf(x.t.status)+(x.t.due||'~');r.sort((a,b)=>d*z(v(a),v(b)))}
   return r}
-/** What a note is about: a team we spoke with, one of our positions, or players. */
-const kindOf=n=>n.team!==US?'call':n.pos?'pos':'own',subject=n=>n.team!==US?club[n.team].city:n.pos?cap(POSN[n.pos]):n.playerIds.length?byId[n.playerIds[0]].name:'Internal';
-const face=(n,c='')=>n.team!==US?av(n.team,c):n.pos?av(n.pos,c):n.playerIds.length?av(init(byId[n.playerIds[0]]),' p'+c):av(US,c);
-const spoke=n=>n.who?`${n.how?n.how+' with ':''}${n.who}`:'';
 const cell={
- notes:({n})=>[row1(face(n),`<b>${e(subject(n))}</b>${(l=>l.length?`<div class="sub">${e(F.list(l.map(last)))}</div>`:'')(P(n.team===US&&!n.pos?n.playerIds.slice(1):n.playerIds))}`),`<div class="two">${e(n.text)}</div>`,`${e(n.by)}${spoke(n)?`<div class="sub">${e(spoke(n))}</div>`:''}`,when(n.at)],
  team:x=>[row1(av(x.id),`<b>${cap(POSN[x.id])}</b>`),place(x),`${e(F.list(x.l.slice(0,DEEP[x.id]?3:2).map(last)))||'Nobody'}${x.l.length>(DEEP[x.id]?3:2)?` <span class="sub">+${x.l.length-(DEEP[x.id]?3:2)}</span>`:''}`,x.w.toFixed(1),`${needPick(x)}${x.filled?'<div class="sub">Filled by a trade</div>':''}`],
- recs:x=>[`<span class="sub">${x.step||''}</span>`,row1(av(x.id),`<b>${e(x.title)}</b>`),x.need?cap(x.need):'',x.ask||x.pull?'<span class="sub">–</span>':tone(x.v),x.ask?'<span class="sub">Not asked</span>':x.pull||x.turn?'':LIKE[x.chance]||'Not set',x.flags.slice(0,x.step?3:2).map(f=>`<div>${/^Answer due/.test(f)?`<b>${e(f)}</b>`:e(f)}</div>`).join('')],
+ recs:x=>[`<span class="sub">${x.step||''}</span>`,row1(av(x.id),`<b>${e(x.title)}</b>${x.need?`<div class="sub">Fills ${e(x.need)}</div>`:''}`),x.ask||x.pull?'<span class="sub">–</span>':tone(x.v),x.ask?'<span class="sub nw">Not asked</span>':x.pull||x.turn?'':LIKE[x.chance]||'Not set',x.flags.slice(0,x.step?3:2).map(f=>`<div class="one" title="${e(f)}">${/^Answer due/.test(f)?`<b>${e(f)}</b>`:e(f)}</div>`).join('')+tapWarn(x).map(f=>`<div class="late">${e(f)}</div>`).join(''),tapButtons(x)],
  teams:x=>[row1(av(x.id),`<b>${e(club[x.id].city)}</b>`),
-  x.s?`<div class="two">${e(x.s.text)}</div><div class="sub">${due(x.s.due)} · ${e(x.s.by)}</div>`:'<span class="sub">None set</span>',
-  x.n[0]?`<div class="two">${e(x.n[0].text)}</div><div class="sub">${when(x.n[0].at)}, ${e(x.n[0].by)}${x.n.length>1?` · ${x.n.length} notes`:''}</div>`:'<span class="sub">No notes</span>',
-  x.b?`${x.b.idea?'Ask about ':''}${e(x.b.idea?names(x.b.theirs):swap(x.b))}<div class="sub">${x.b.idea?`Could offer ${e(names(x.b.ours))}`:x.b.offer?`${nice(x.b.v)}, ${x.b.offer==='Them'?'their':'our'} offer`:tone(x.b.v)+', average '+nice(x.avg)}</div>`:'<span class="sub">None found</span>',
-  !x.b?'':x.b.idea?'<span class="sub">Not asked</span>':LIKE[x.b.chance]||'Not set'],
- players:x=>[row1(av(init(x.p),' p'),`<b>${e(x.p.name)}</b><div class="sub">${e(x.p.team)}, ${x.p.age}</div>`),e(x.p.pos),x.p.surplus?money(x.p.surplus.mid):'–',e(status(x.p))+(wanted(x.id).length?`<div class="sub">Wanted by ${wanted(x.id).join(', ')}</div>`:''),
-  x.n[0]?`<div class="two">${e(x.n[0].text)}</div><div class="sub">${when(x.n[0].at)}, ${e(x.n[0].by)}${x.n[0].team!==US?` · ${x.n[0].team}`:''}${x.n.length>1?` · ${x.n.length} notes`:''}</div>`:'<span class="sub">No notes</span>'],
+  x.s?`<div class="one" title="${e(x.s.text)}">${due(x.s.due)} <span>${e(x.s.text)}</span></div>`:'<span class="sub">None set</span>',
+  x.n[0]?`<div class="one" title="${e(x.n[0].text)}">${e(x.n[0].text)}</div>`:'<span class="sub">No notes</span>',
+  x.b?(t=>`<div class="one" title="${e(t)}">${e(t)}</div>`)(x.b.idea?'Ask about '+names(x.b.theirs):swap(x.b)):'<span class="sub">None found</span>',
+  !x.b||x.b.idea?'':tone(x.b.v),
+  !x.b?'':x.b.idea?'<span class="sub nw">Not asked</span>':LIKE[x.b.chance]||'Not set'],
+ players:x=>[row1(av(init(x.p),' p'),`<b>${e(x.p.name)}</b> <span class="sub">${e(x.p.team)}, ${x.p.age}</span>`),e(x.p.pos),x.p.surplus?money(x.p.surplus.mid):'–',e(status(x.p))+(wanted(x.id).length?`<div class="sub">Wanted by ${wanted(x.id).join(', ')}</div>`:''),
+  x.n[0]?`<div class="one" title="${e(x.n[0].text)}">${e(x.n[0].text)}</div>`:'<span class="sub">No notes</span>'],
  trades:x=>[row1(av(x.t.team),`<b>${e(club[x.t.team].city)}</b><div class="sub">${x.t.from==='Them'?'Their offer':'Our offer'}</div>`),e(names(x.t.theirs))||'–',e(names(x.t.ours))||'–',tone(x.v),`${e(x.t.status)}<div class="sub">${x.t.due&&!shut(x.t)?due(x.t.due):''}</div>`,(c=>`${e(c.head)}<div class="sub">${when(c.at)}${Math.abs(c.dv)>=.05?`, ${nice(c.dv)}`:''}</div>`)(lastChange(x.t))]};
 const opt=(v,t,c)=>`<option value="${e(v)}"${v===c?' selected':''}>${e(t)}</option>`,OWN=['GM','Director','Pro scout','R&D','Director of Hitting'];
 const GROUP=[()=>{const t=board().totals,k=board().list.length,d=recs().filter(x=>!x.g&&x.due)[0];return [recs().filter(x=>!x.g).length>1?'Do these in order':'Do this first',k?`${k>1?'Together ':''}${nice(t.value)} and ${wins(t.wins)} wins this season${k>1?`. ${t.chance}% chance all say yes`:''}.${d?` <b>${e(club[d.id].city)} ${/^(NY|LA|Chicago) /.test(club[d.id].city)?'want':'wants'} an answer ${d.due.slice(0,10)===S.now.slice(0,10)?'today':day(d.due)}, ${time(d.due)}</b>`:''}`:'']},()=>['Other live talks','Answers due first, then needs, then value'],n=>['Players to ask about',ui.asks||n<4?'Not a trade until their team says he is available':'']];
@@ -1076,66 +1092,125 @@ const GROUP=[()=>{const t=board().totals,k=board().list.length,d=recs().filter(x
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function season(){const u=club[US],d=D.teams.filter(t=>t.division===u.division),pct=t=>t.w/(t.w+t.l),up=d.filter(t=>pct(t)>pct(u)).length+1,k=u.stats,sg=n=>n>0?'+'+n:String(n).replace('-','−');
   const s=(l,v,r)=>`<div><dt>${l}</dt><dd>${v}</dd><dd class="sub">${r}</dd></div>`,at=x=>`${x.tied?'Tied ':''}${nth(x.rank)}`;
-  return `<section class="season" aria-label="Our season"><h2>Nationals season <span class="sub">Rank of 30 teams</span></h2><dl>${s(u.division,up===1?'First':u.gb+' back',nth(up)+' of '+d.length)}${s('Run diff.',sg(k.diff.value),at(k.diff))}${s('Runs a game',k.runs.value,at(k.runs))}${s('Home runs',k.hr.value,at(k.hr))}${s('OPS',k.ops.value,at(k.ops))}${s('ERA',k.era.value,at(k.era))}${s('WHIP',k.whip.value,at(k.whip))}</dl></section>`}
+  return `<section class="season" aria-label="Our season"><h2>Nationals season <span class="sub">Rank of 30 teams</span></h2><dl>${s('Record',u.w+'–'+u.l,u.wcgb+' out of a wild card')}${s(u.division,up===1?'First':u.gb+' back',nth(up)+' of '+d.length)}${s('Run diff.',sg(k.diff.value),at(k.diff))}${s('Runs a game',k.runs.value,at(k.runs))}${s('Home runs',k.hr.value,at(k.hr))}${s('OPS',k.ops.value,at(k.ops))}${s('ERA',k.era.value,at(k.era))}${s('WHIP',k.whip.value,at(k.whip))}</dl></section>`}
 const groupRow=(g,n)=>{const [h,t]=GROUP[g](n);return `<tr class="grp"><td colspan="6"><h2>${h}</h2>${t?`<div class="sub">${t}</div>`:''}</td></tr>`};
-function drawList(){
+/** Home: the one thing to do now, what comes after it, and how to reach the rest. */
+/** A trade by its players, the way staff talk about it. */
+const label=x=>x.ask?`${names(x.x.theirs)}, not offered yet`:swap(x.x);
+/** Best trades: worth doing on the average of the two values, not already with their team, the ones that fill a need first, in our order, then by value and chance. */
+function bestTrades(){const sc=x=>Rules.rawScore(Find.steady(x.v,-Rules.publicNetForThem(P(x.x.theirs),P(x.x.ours))),x.chance);return recs().filter(x=>!x.ask&&!x.pull&&!x.turn&&!/^Hold off/.test(x.title)&&!(x.tr&&x.tr.status!=='Not sent')&&x.v>0&&sc(x)>0&&x.chance>=SET.chance).sort((p,q)=>p.r-q.r||sc(q)-sc(p))}
+const openOffers=()=>S.trades.filter(t=>both(t)&&/^Waiting/.test(t.status)).sort((p,q)=>(q.status==='Waiting on us')-(p.status==='Waiting on us')||(p.due||'9').localeCompare(q.due||'9')||val(q.theirs,q.ours)-val(p.theirs,p.ours));
+/** Where our players are also in another open offer or one of the best trades. */
+function shared(t,a){const by=new Map();const add=(i,w)=>by.set(w,[...new Set([...(by.get(w)||[]),i])]);for(const x of S.trades)if(x.id!==t.id&&x.team!==a&&both(x)&&/^(Waiting|Agreed)/.test(x.status))for(const i of t.ours)if(x.ours.includes(i))add(i,`${x.status==='Agreed'?'the':x.from==='Us'?'our':'the'} ${club[x.team].city} ${x.status==='Agreed'?'trade we agreed':'offer'}`);return [...by].map(([w,l])=>`${names(l)} also in ${w}`)}
+const dueLine=t=>t&&t.due?`<div><b>Answer due ${t.due.slice(0,10)===S.now.slice(0,10)?'today':day(t.due)}${t.due.length>10?', '+time(t.due):''}</b></div>`:'';
+/** Words in a note that say when. The tool repeats them and never sets a date of its own. */
+const WHEN=/\b(today|tonight|tomorrow|this (week|weekend|morning|afternoon)|next (week|weekend)|(mon|tues|wednes|thurs|fri|satur|sun)day|weekend|noon|midnight|(by|before|until|after) the deadline)\b|\b\d{1,2}(:\d\d)? ?[ap]\.?m\b|\b[78]\/\d{1,2}\b/i;
+function timed(){const on=new Set([...bestTrades().map(x=>x.id),...openOffers().map(t=>t.team)]);return clubs.map(c=>newest(notesOf.club(c.abbr))[0]).filter(n=>n&&n.team!==US&&!on.has(n.team)&&WHEN.test(n.text)).sort((p,q)=>q.at.localeCompare(p.at))}
+const card=(at,a,title,lines,worth,acts)=>`<li ${at} tabindex="0" class="mv">${av(a)}<div class="what"><b>${title}</b>${lines}</div><div class="worth">${worth}</div><div class="act">${acts}</div></li>`;
+const subs=l=>l.map(f=>`<div class="sub">${e(f)}</div>`).join('');
+/** How many healthy big leaguers a position needs. */
+const FILL={SP:5,RP:7,C:2},GROUPED={SP:'starters',RP:'relievers',C:'catchers'},healthy=p=>p.level==='MLB'&&!/Injured/.test(p.rosterStatus||'');
+/** Every position a trade takes a big leaguer from, counted with the other open offers that could still happen beside it.
+    An offer that needs one of the same players can't, so nobody it brings back is counted. */
+function depthLeft(t,a){const done=agreed(),beside=openOffers().filter(o=>o.id!==t.id&&o.team!==a&&!done.includes(o)&&![...o.ours,...o.theirs].some(i=>t.ours.includes(i)||t.theirs.includes(i))),out=[];
+  const gone=new Set(done.flatMap(x=>x.ours)),here=D.players.filter(p=>p.team===US&&healthy(p)&&!gone.has(p.id)).concat(P(done.flatMap(x=>x.theirs)).filter(healthy));
+  for(const pos of [...new Set(P(t.ours).filter(healthy).map(p=>p.pos))]){const at=l=>P([...new Set(l)]).filter(p=>healthy(p)&&p.pos===pos),mine=at(t.ours),others=beside.flatMap(o=>at(o.ours).map(p=>[p,o])),left=here.filter(p=>p.pos===pos&&!mine.includes(p)&&!others.some(([q])=>q===p)).sort((p,q)=>Rules.winsNow(q)-Rules.winsNow(p)),back=at([...t.theirs,...beside.flatMap(o=>o.theirs)]),n=left.length+back.length,need=FILL[pos]||1;
+    const also=others.length?`${F.list(others.map(([p])=>last(p)))} also offered`:'',nm=l=>names(l.map(p=>p.id));
+    if(n<need)out.push({bad:1,text:n?`${n} healthy big league ${GROUPED[pos]} for ${need} spots${back.length?`, counting ${nm(back)}`:''}${also?`, ${also}`:''}`:`Nobody left at ${POSN[pos]}${also?`, ${also}`:''}`});
+    else if(!GROUPED[pos])out.push({bad:others.length?1:0,text:`${left.length?nm(left):nm(back)} left at ${POSN[pos]}${also?`, ${also}`:''}`})}
+  return out}
+const red=l=>l.map(f=>`<div class="late">${e(f)}</div>`).join('');
+/** The newest note that names someone we would get, or a player of ours they asked for. */
+const noteFor=x=>{const l=newest(notesOf.club(x.id));return l.find(n=>n.playerIds.some(i=>x.x.theirs.includes(i)))||l.find(n=>n.playerIds.some(i=>x.x.ours.includes(i)))};
+function bestCard(x){const theirs=openOffers().find(t=>t.team===x.id&&t.from==='Them'),n=noteFor(x),d=depthLeft({id:0,...x.x},x.id);
+  const facts=x.flags.filter(f=>!/^Answer due|also in|^Backup/.test(f));
+  return card(`data-row="${x.id}"`,x.id,e(label(x)),subs([club[x.id].city+(x.need?`, fills ${x.need}`:'')])+dueLine(theirs)+(n?`<div class="nq">${e(n.text)} <span class="sub">${day(n.at)}</span></div>`:'')+red([...shared(x.x,x.id),...d.filter(y=>y.bad).map(y=>y.text)])+subs([...d.filter(y=>!y.bad).map(y=>y.text),...facts].slice(0,2)),`${tone(x.v)}<div class="sub">${LIKE[x.chance]} chance</div>`,`<button class="main" data-mark="${x.id}">Mark sent</button>`)}
+function offerCard(t){const us=t.status==='Waiting on us',said=newest(notesOf.club(t.team))[0];
+  return card(`data-offer="${t.id}"`,t.team,e(swap(t)),`<div>${t.from==='Them'?`${theirWord(t.team).replace(/’$/,'’')} offer, waiting on us`:`Our offer to ${e(club[t.team].city)}, sent ${day(t.at)}`}</div>`+dueLine(t)+(!t.due&&said&&said.at>=t.at&&WHEN.test(said.text)?`<div>${e(said.text)}</div>`:'')+red([...shared(t,t.team),...depthLeft(t,t.team).filter(y=>y.bad).map(y=>y.text)])+subs(depthLeft(t,t.team).filter(y=>!y.bad).map(y=>y.text)),`${tone(val(t.theirs,t.ours))}${us?'':`<div class="sub">${LIKE[t.chance]||'Not set'}${t.chance?' chance':''}</div>`}`,`<button data-quick="${t.id}:Agreed">Agreed</button><button data-quick="${t.id}:Declined">Declined</button>`)}
+function drawHome(){const all=recs(),asks=all.filter(x=>x.ask);
+  if(ui.group===2&&asks.length){$('#L').innerHTML=`<div class="hm"><button class="a" data-group="0">Back to home</button><h1>Players to ask about</h1><div class="sub set0">Their teams have not said they are available.</div><ol>${asks.map(x=>card(`data-row="${x.id}"`,x.id,e(names(x.x.theirs)),subs([club[x.id].city+(x.need?`, fills ${x.need}`:''),...x.flags]),'','')).join('')}</ol></div>`;return []}
+  const best=bestTrades(),open=openOffers(),said=timed();
+  $('#L').innerHTML=`<div class="hm"><h1>Best trades</h1><button class="a rl" data-tab="rules">Rules: ${mil(SET.salary)} in salary, ${SET.ours}% our value, ${LIKE[SET.chance]} chance or better, fair within ${mil(SET.fair)}</button>${best.length?`<ol>${best.map(bestCard).join('')}</ol>`:'<p class="sub">No new trade clears our rules right now</p>'}
+  <h1 class="h1b">Open offers</h1>${open.length?`<ol>${open.map(offerCard).join('')}</ol>`:'<p class="sub">No open offers</p>'}
+  ${said.length?`<h2>Timing in other notes</h2><div class="more">${said.map(n=>`<button data-go="teams:${n.team}"><span>${e(club[n.team].city)}<span class="sub">${e(n.text)}</span></span><span class="sub nw">${day(n.at)}</span></button>`).join('')}</div>`:''}
+  ${asks.length?`<div class="more ask"><button data-group="2"><span>Players to ask about</span><b>${asks.length}</b></button></div>`:''}</div>`;return []}
+/** The rules the Director of Acquisitions can change. Each has a short list of values, so a typo can't break the search. */
+const mil=v=>`$${v}M`,RULES=[['salary','Salary we can add','Across every trade we make before the deadline',[0,5,10,15,20,30],mil],
+ ['ours','Weight on our own value','The rest of the ranking goes to market value',[0,25,50,75,100],v=>v+'%'],
+ ['chance','Lowest chance to recommend','Trades below this stay off Home',[1,2,3,4],v=>LIKE[v]],
+ ['fair','Fair to the other team','How far behind on market value they can be',[0.5,1,1.5,2,3],v=>`Within ${mil(v)}`]];
+const FIRST={...SET};
+/** Puts the saved rules to work. Anything unknown in saved work falls back to the starting value. */
+function useRules(){const s=S.set&&typeof S.set==='object'?S.set:{};for(const [k,,,l] of RULES)SET[k]=l.includes(s[k])?s[k]:FIRST[k];D.plan.maxSalaryAdded=SET.salary;D.plan.rules.noRentalForTop10=!!SET.rental}
+function drawRules(){const log=(Array.isArray(S.setLog)?S.setLog:[]).filter(x=>x&&RULES.some(r=>r[0]===x.key)&&typeof x.at==='string'),R=k=>RULES.find(r=>r[0]===k),top=bestTrades();
+  $('#L').innerHTML=`<div class="hm"><h1>Settings</h1><div class="sub set0">The Director of Acquisitions sets the rules for best trades.</div>
+  <div class="more">${RULES.map(([k,t,d,l,f])=>`<label class="set"><span>${t}<span class="sub">${d}</span></span><select data-rule="${k}">${l.map(v=>opt(v,f(v),SET[k])).join('')}</select></label>`).join('')}</div>
+  ${RULES.some(([k])=>SET[k]!==FIRST[k])?'<p><button data-do="firstrules">Put back the starting rules</button></p>':''}
+  <h2>Best trades with these rules</h2><div class="more">${top.length?top.map(x=>`<button data-go="recs:${x.id}"><span>${e(label(x))}<span class="sub">${e(club[x.id].city)}</span></span><b>${nice(x.v)}</b></button>`).join(''):'<div class="set sub">No trade clears these rules</div>'}</div>
+  ${log.length?`<h2>Changes</h2><div class="more">${log.slice(-8).reverse().map(x=>`<div class="set"><span>${R(x.key)[1]}<span class="sub">${day(x.at)}, ${time(x.at)}, ${e(x.by)}</span></span><span>${R(x.key)[4](x.from)} to ${R(x.key)[4](x.to)}</span></div>`).join('')}</div>`:''}</div>`;return []}
+function setRules(msg,next){act(msg,()=>{const at=S.now;S.setLog=(Array.isArray(S.setLog)?S.setLog:[]).concat(Object.keys(next).filter(k=>SET[k]!==next[k]).map(k=>({key:k,from:SET[k],to:next[k],at,by:'Director'})));S.set={...SET,...next}})}
+function drawList(){if(ui.tab==='recs')return drawHome();if(ui.tab==='rules')return drawRules();
   const grouped=ui.tab==='recs'&&ui.sort.recs[0]==='n'&&ui.sort.recs[1]>0,all=rows(),asks=all.filter(x=>x.ask).length,fold=grouped&&!ui.asks&&!ui.q&&asks>3;let seen=0;const r=fold?all.filter(x=>!x.ask||seen++<3||x.id===ui.id.recs):all,t=ui.tab,[k,d]=ui.sort[t],n=Math.min(r.length,ui.cap),was=document.activeElement&&document.activeElement.id==='q'?document.activeElement.selectionStart:null;
   const f=t==='recs'||t==='team'?'':t==='teams'?`<select data-set="own" aria-label="Whose next steps">${opt('','Everyone’s next steps',ui.own)}${OWN.slice(0,3).map(o=>opt(o,o,ui.own)).join('')}</select>`
    :t==='players'?`<select data-set="view" aria-label="View">${[['notes','Players with notes'],['ours','Our players'],['avail','Available from other teams'],['all','All players']].map(o=>opt(...o,ui.view)).join('')}</select><select data-set="pos" aria-label="Position">${opt('','All positions',ui.pos)}${POS.map(o=>opt(o,o,ui.pos)).join('')}</select>`
-   :t==='notes'?`<select data-set="kind" aria-label="View">${[['','All notes'],['call','Calls with teams'],['pos','Our positions'],['own','Internal notes']].map(o=>opt(...o,ui.kind)).join('')}</select><select data-set="from" aria-label="Written by">${opt('','From everyone',ui.from)}${[...new Set([...OWN,...S.notes.map(n=>n.by)])].map(o=>opt(o,o,ui.from)).join('')}</select>`
    :`<select data-set="tv" aria-label="View">${opt('open','Open trades',ui.tv)}${opt('all','All, with closed',ui.tv)}</select>`;
-  $('#L').innerHTML=`${t==='recs'||t==='team'?season():''}<div class="bar">${f}${t==='team'?'<span class="sub">Ranked on projected wins the rest of this season</span>':`<input id="q" type="search" placeholder="${t==='players'?'Search all players':'Search'}" aria-label="Search" value="${e(ui.q)}">`}<span class="n">${/recs|team/.test(t)?'':r.length} ${/recs|team/.test(t)?'':t==='notes'&&r.length===1?'note':t==='trades'&&r.length===1?'trade':t==='teams'&&r.length===1?'team':t==='players'&&r.length===1?'player':t}</span></div>
-  <table><colgroup>${COL[t].map(c=>`<col style="width:${c[2]}">`).join('')}</colgroup><thead><tr>${COL[t].map(c=>`<th class="${/num/.test(c[3])?'num':''}" aria-sort="${k===c[0]?(d>0?'ascending':'descending'):'none'}"><button data-sort="${c[0]}">${c[1]}${k===c[0]?(d>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead>
-  <tbody>${r.slice(0,n).map((x,i)=>`${grouped&&(!i||r[i-1].g!==x.g)?groupRow(x.g,r.filter(y=>y.g===x.g).length):''}<tr tabindex="0" data-row="${x.id}" class="${String(x.id)===String(ui.id[t])?'on':''}">${cell[t](x).map((h,i)=>`<td class="${COL[t][i][3]}" data-l="${t==='players'?'':{trade:'Best trade: ',get:'We get: ',give:'We give: ',need:t==='team'?'Need: ':'Fills: ',chance:'Chance: ',at:'Last change: ',wins:'Projected wins left: ',who:t==='team'?'Players: ':'',rank:''}[COL[t][i][0]]||''}">${h}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  $('#L').innerHTML=`${t==='recs'||t==='team'?season():''}<div class="bar">${f}${t==='team'?'<span class="sub">Ranked on projected wins the rest of this season</span>':`<input id="q" type="search" placeholder="${t==='players'?'Search all players':'Search'}" aria-label="Search" value="${e(ui.q)}">`}<span class="n">${/recs|team/.test(t)?'':r.length} ${/recs|team/.test(t)?'':t==='trades'&&r.length===1?'trade':t==='teams'&&r.length===1?'team':t==='players'&&r.length===1?'player':t}</span></div>
+  <table><colgroup>${COL[t].map(c=>`<col class="${/ x$/.test(c[3])?'x':''}" style="width:${c[2]}">`).join('')}</colgroup><thead><tr>${COL[t].map(c=>`<th${c[1]?'':' aria-label="Action"'} class="${/num/.test(c[3])?'num':''}${/ x$/.test(c[3])?' x':''}" aria-sort="${k===c[0]?(d>0?'ascending':'descending'):'none'}">${c[1]?`<button data-sort="${c[0]}">${c[1]}${k===c[0]?(d>0?' ↑':' ↓'):''}</button>`:''}</th>`).join('')}</tr></thead>
+  <tbody>${r.slice(0,n).map((x,i)=>`${grouped&&(!i||r[i-1].g!==x.g)?groupRow(x.g,r.filter(y=>y.g===x.g).length):''}<tr tabindex="0" data-row="${x.id}" class="${String(x.id)===String(ui.id[t])?'on':''}">${cell[t](x).map((h,i)=>`<td class="${COL[t][i][3]}" data-l="${t==='players'?'':{due:'Next: ',note:t==='teams'?'Note: ':'',trade:'Best trade: ',get:'We get: ',give:'We give: ',need:t==='team'?'Need: ':'Fills: ',chance:'Chance: ',at:'Last change: ',wins:'Projected wins left: ',who:t==='team'?'Players: ':'',rank:''}[COL[t][i][0]]||''}">${h}</td>`).join('')}</tr>`).join('')}</tbody></table>
   ${r.length?'':'<p class="sub" style="padding:8px 16px">Nothing matches</p>'}${fold&&all.length>r.length?`<p style="padding:4px 16px 16px"><button data-do="asks">Show ${all.length-r.length} more to ask about</button></p>`:''}${r.length>n?`<p style="padding:8px 16px"><button data-do="more">Show more</button></p>`:''}`;
   if(was!==null&&$('#q')){const q=$('#q');q.focus();q.setSelectionRange(was,was)}
   return r}
 
 /* ---------- records ---------- */
 const fld=(l,v,w)=>`<div${w?' class="wide"':''}><dt>${l}</dt><dd>${v}</dd></div>`;
-function noteList(l,ctx){return newest(l).map(n=>`<div class="note">${ICON[n.how]||ICON['']}<p>${linked(n)}</p><div class="sub"><span>${when(n.at)}, ${time(n.at)}</span><span>${e(n.by)}${n.who?`, ${n.how?e(n.how.toLowerCase())+' with ':''}${e(n.who)}`:''}</span>${ctx!=='club'?(n.pos?link('team',n.pos,cap(POSN[n.pos])):n.team===US?'<span>Internal</span>':link('teams',n.team,club[n.team].city)):''}${n.mine?`<button class="a" data-del="${n.id}">Delete</button>`:''}</div></div>`).join('')||'<div class="sub">No notes yet</div>'}
+function noteList(l,ctx){return newest(l).map(n=>`<div class="note">${ICON[n.how]||ICON['']}<p>${linked(n)}</p><div class="sub"><span>${when(n.at)}, ${time(n.at)}</span><span>${e(n.by)}${n.who?`, ${n.how?e(n.how.toLowerCase())+' with ':''}${e(n.who)}`:''}</span>${ctx!=='club'?(n.team===US?'<span>Internal</span>':link('teams',n.team,club[n.team].city)):''}${n.mine?`<button class="a" data-del="${n.id}">Delete</button>`:''}</div></div>`).join('')||'<div class="sub">No notes yet</div>'}
+/** The note form opens over any page, or sits on a team's or player's page. */
+const boxed=()=>!!(ui.note&&ui.note.box);let noteBox=0;
 function noteForm(){
-  const f=ui.note,c=ui.tab==='teams',ex=f&&f.open;
-  return `<div class="form"><textarea id="nt" placeholder="${c?'What did they say?':ui.tab==='notes'?'Write the note':'Add a note about '+e(last(byId[ui.id.players]))}" aria-label="Note">${e(f?f.text:'')}</textarea><div id="nx"${ex?'':' hidden'}>${ex?noteExtra():''}</div></div>`}
+  const f=ui.note&&(!ui.note.box||noteBox)?ui.note:null,c=ui.tab==='teams'&&!boxed(),ex=f&&f.open;
+  return `<div class="form"><textarea id="nt" placeholder="${c?'What did they say?':boxed()?'Write the note':'Add a note about '+e(last(byId[ui.id.players]))}" aria-label="Note">${e(f?f.text:'')}</textarea><div id="nx"${ex?'':' hidden'}>${ex?noteExtra():''}</div></div>`}
 function noteExtra(){
-  const f=ui.note,c=ui.tab==='teams',all=ui.tab==='notes',with_=c||all&&f.team!==US&&!!club[f.team];
+  const f=ui.note,all=boxed(),c=ui.tab==='teams'&&!all,with_=c||all&&f.team!==US&&!!club[f.team];
   return `<div class="said">${f.ids.map(i=>{const p=byId[i],u=p.team===US;return `<span>${e(p.name)} <span class="sub">${p.team}</span></span><select data-said="${i}" aria-label="What changed for ${e(p.name)}">${(u?[['','Just mentioned'],['want','They want him']]:[['','No status change'],['Trade block','Trade block'],['Listening','Listening'],['Not available','Not available']]).map(o=>opt(o[0],o[1],f.said[i]||'')).join('')}</select><button class="a" data-drop="${i}">Remove</button>`}).join('')}</div>
   <div class="row"><label>From<select data-nf="by">${OWN.map(o=>opt(o,o,f.by)).join('')}</select></label>
-  ${c?'':`<label>${all?'About':'Team'}<select data-nf="team">${opt(US,'Internal',f.team)}${all?`<optgroup label="Our positions">${POS.filter(x=>POSN[x]).map(x=>opt('pos:'+x,cap(POSN[x]),f.team)).join('')}</optgroup><optgroup label="Teams">`:''}${clubs.map(t=>opt(t.abbr,t.city,f.team)).join('')}${all?'</optgroup>':''}</select></label>`}${with_?`<label>Spoke with<select data-nf="who">${['GM','Assistant GM','Pro scouting director','Pro scout'].map(o=>opt(o,o,f.who)).join('')}</select></label>`:''}</div>
-  ${c?`<div class="row"><label class="g">Next step<input data-nf="step" value="${e(f.step)}" placeholder="Leave blank to keep the current one"></label><label>Due<input type="date" data-nf="due" value="${e(f.due)}"></label></div>`:''}
-  <div class="row"><button class="main" data-do="savenote">Save note</button><button data-do="cancelnote">Cancel</button></div>`}
+  ${c?'':`<label>${all?'About':'Team'}<select data-nf="team">${opt(US,'Internal',f.team)}${clubs.map(t=>opt(t.abbr,t.city,f.team)).join('')}</select></label>`}${with_?`<label>Spoke with<select data-nf="who">${['GM','Assistant GM','Pro scouting director','Pro scout'].map(o=>opt(o,o,f.who)).join('')}</select></label>`:''}</div>
+  ${with_?`<div class="row"><label class="g">Next step<input data-nf="step" value="${e(f.step)}" placeholder="Leave blank to keep the current one"></label><label>Due<input type="date" data-nf="due" value="${e(f.due)}"></label></div>`:''}
+  <div class="row"><button class="main" data-do="savenote">Save note</button><button data-do="cancelnote">Cancel</button></div><div id="ne" class="late" style="margin-top:8px" hidden>Name a player, or choose the team it is about</div>`}
 function tradeTable(l,a){return `<table><thead><tr><th>Trade</th><th class="num">Value to us</th><th>Chance</th><th></th></tr></thead><tbody>${l.map((b,i)=>`<tr><td>${b.idea?'Ask about ':''}${P(b.theirs).map(p=>link('players',p.id,last(p))).join(', ')} for ${P(b.ours).map(p=>link('players',p.id,last(p))).join(', ')}</td><td class="num">${b.idea?'–':tone(b.v)}</td><td>${b.idea?'Not asked':LIKE[setChance(a,b)]||'–'}</td><td class="num"><button class="a" data-start="${a}:${bests()[a].indexOf(b)}">Start trade</button></td></tr>`).join('')}</tbody></table>`}
 const recNow=a=>recs().find(x=>x.id===a);
 /** Trades on the table or found by the search that would fill a position. */
 function helpAt(x){const s=state(),n={label:POSN[x],positions:[x],source:'confirmed'},seen=new Set(),out=[],add=(a,t,chance,live)=>{const k=keyOf(a,t);if(seen.has(k)||!Find.needsMet(P(t.theirs),{needs:[n]},D.players,P(t.ours)).length)return;seen.add(k);const v=val(t.theirs,t.ours);out.push({a,t,v,chance,live,r:Rules.rawScore(Find.steady(v,-Rules.publicNetForThem(P(t.theirs),P(t.ours))),chance||0)})};
   for(const t of S.trades)if(!shut(t)&&t.status!=='Agreed')add(t.team,t,t.chance,t.id);for(const c of clubs)for(const b of bests()[c.abbr])if(!b.idea)add(c.abbr,b,setChance(c.abbr,b));else if(b.need===n.label)out.push({a:c.abbr,t:b,idea:1,r:-1e3+b.wins});
   return out.sort((a,b)=>b.r-a.r).slice(0,5)}
-/** Adding a trade: the team and whose offer it is, then the players on its page. */
-const newDeal=()=>`<h1 style="margin-bottom:12px">New trade</h1><div class="form"><div class="row" style="margin:0"><label>Team<select id="dt">${opt('','Choose a team','')}${clubs.map(t=>opt(t.abbr,t.city,'')).join('')}</select></label><label>Offer from<select id="df">${opt('Us','Us','Us')}${opt('Them','Them','Us')}</select></label></div><div class="row"><button class="main" data-do="savedeal">Add players</button><button data-do="canceldeal">Cancel</button></div></div>`;
+/** Where someone is when they press Add note or Add trade, so the form starts with that team or player. */
+function here(){const t=ui.tab,i=ui.id[t],open=innerWidth>1180||document.body.classList.contains('rec'),none={team:US,ids:[]};if(!open||i==null)return none;
+  if(t==='players')return {team:byId[i].team,ids:[+i]};if(t==='teams'||t==='recs')return {team:i,ids:[]};if(t==='trades'){const x=S.trades.find(x=>x.id==i);return x?{team:x.team,ids:[]}:none}return none}
+function dealForm(){const x=ui.deal,side=(k,h,a)=>`<div class="side"><div class="sub">${h}</div>${P(x[k]).map(p=>`<div class="pick"><span>${e(p.name)} <span class="sub">${e(p.pos)}, ${money(p.surplus.mid)}</span></span><button class="a" data-dout="${k}:${p.id}">Remove</button></div>`).join('')}<input data-din="${k}" data-club="${a}" list="dl" placeholder="${a?'Add a player':'Choose a team first'}"${a?'':' disabled'} aria-label="${h}: add a player"></div>`;
+  return `<h1 id="dh">New trade</h1><div class="row"><label>Team<select id="dt">${opt('','Choose a team',x.team)}${clubs.map(t=>opt(t.abbr,t.city,x.team)).join('')}</select></label><label>Offer from<select id="df">${opt('Us','Us',x.from)}${opt('Them','Them',x.from)}</select></label></div>
+  <div class="sides">${side('theirs','We get',x.team)}${side('ours','We give',US)}</div>${x.theirs.length||x.ours.length?`<div class="sub" style="margin-top:12px">Value to us ${tone(val(x.theirs,x.ours))}</div>`:''}
+  <div class="row"><button class="main" data-do="savedeal">Save trade</button><button data-do="closebox">Cancel</button></div>`}
+/** The form over the page. The page under it stays where it was. */
+function box(focus){const on=!!(ui.deal||boxed()),D=$('#O');noteBox=1;D.innerHTML=!on?'':`<div class="box" role="dialog" aria-modal="true" aria-labelledby="dh">${ui.deal?dealForm():`<h1 id="dh" style="margin-bottom:12px">New note</h1>${noteForm()}`}</div>`;noteBox=0;D.hidden=!on;for(const x of document.querySelectorAll('header,#W'))x.inert=on;if(on)$(focus||(ui.deal?(ui.deal.team?'#O [data-din=theirs]':'#dt'):'#nt')).focus()}
 const rec={
- notes(i){if(ui.note)return `<h1 style="margin-bottom:12px">New note</h1>${noteForm()}`;const n=S.notes.find(n=>n.id===i);if(!n)return '<p class="sub">No note to show</p>';
-  const like=S.notes.filter(m=>m.id!==n.id&&(n.team!==US?m.team===n.team:n.pos?m.pos===n.pos||m.playerIds.some(i=>n.playerIds.includes(i)):m.playerIds.some(i=>n.playerIds.includes(i))));
-  return `${head(face(n,' big'),e(subject(n)),`${when(n.at)}, ${time(n.at)}`)}<p class="full">${linked(n)}</p>
-  <dl>${fld('From',e(n.by))}${spoke(n)?fld('Spoke with',e(spoke(n))):''}${n.team!==US?fld('Team',link('teams',n.team,full(n.team))):''}${n.pos?fld('Position',link('team',n.pos,cap(POSN[n.pos]))):''}${n.playerIds.length?fld('Players',P(n.playerIds).map(p=>link('players',p.id,p.name)).join(', ')):''}</dl>${n.mine?`<div class="acts"><button class="a" data-del="${n.id}">Delete</button></div>`:''}
-  ${like.length?`<h2>Related notes <span class="sub">${like.length}</span></h2>${noteList(like,'note')}`:''}`},
  team(x){const t=depth()[x],h=helpAt(x),arm=DEEP[x],top=t.all[0],o=p=>p.ops?`${p.ops.toFixed(3).replace(/^0/,'')} OPS`:((/^([\d.]+ ERA)/.exec(p.stats||'')||[])[1]||''),reg=t.all.map(c=>c.l.find(p=>p.ops)).filter(Boolean),ours=t.l.find(p=>p.ops),next=D.players.filter(p=>p.team===US&&p.level!=='MLB'&&p.pos===x&&p.orgRank).sort((a,b)=>a.orgRank-b.orgRank).slice(0,3),half=t.need?`Need ${t.need} of ${S.needs.length}`:'Not a need';
   return `${head(av(x,' big'),cap(POSN[x]),`${place(t)} of 30, ${half.toLowerCase()}`)}
   <dl>${fld('Projected wins left',`${t.w.toFixed(1)} <span class="sub">average team ${t.avg.toFixed(1)}</span>`)}${fld('Best team',`${top.a===US?'Us':link('teams',top.a,club[top.a].city)} <span class="sub">${top.w.toFixed(1)}</span>`)}${ours&&!arm?fld('OPS this season',`${o(ours).replace(' OPS','')} <span class="sub">${last(ours)}, ${nth(reg.filter(p=>p.ops>ours.ops).length+1)} of ${reg.length} regulars</span>`):''}${fld('Need',needPick(t)+(t.filled?' <span class="sub">Filled by a trade</span>':''))}</dl>
   <h2>${arm?'Our staff':'Who plays there'}</h2><table><thead><tr><th>Player</th><th>This season</th><th>Control</th><th class="num">Wins left</th></tr></thead><tbody>${t.l.map(p=>`<tr><td>${link('players',p.id,p.name)}${/^Injured/.test(p.rosterStatus||'')?`<div class="sub">${e(p.rosterStatus.replace('Injured ','').toLowerCase())} injured list</div>`:''}</td><td>${o(p)||'–'}</td><td>${p.controlThrough||'–'}</td><td class="num">${Rules.winsNow(p).toFixed(1)}</td></tr>`).join('')||'<tr><td class="sub">Nobody listed here</td></tr>'}</tbody></table>
   ${next.length?`<h2>In the minors</h2><table><tbody>${next.map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.level)}</td><td class="num">No. ${p.orgRank} prospect</td></tr>`).join('')}</tbody></table>`:''}
   <h2>Trades that would help</h2>${h.length?`<table><thead><tr><th>Team</th><th>Trade</th><th class="num">Value to us</th><th>Chance</th></tr></thead><tbody>${h.map(y=>`<tr><td>${link('teams',y.a,club[y.a].city)}</td><td>${y.live?link('trades',y.live,swap(y.t)):y.idea?`Ask about ${e(names(y.t.theirs))}`:e(swap(y.t))}</td><td class="num">${y.idea?'–':tone(y.v)}</td><td>${y.idea?'Not asked':LIKE[y.chance]||'Not set'}</td></tr>`).join('')}</tbody></table>`:`<p class="sub">${t.need?'None found':'None found. Mark this as a need to see players to ask about'}</p>`}`},
- recs(a){const x=recNow(a);if(!x)return '<p class="sub">Nothing to recommend here now</p>';const o=bests()[a].filter(b=>!same(b,x.x)),n=S.next[a],set=n&&n.text===x.title,side=(l,h)=>`<h2>${h}</h2><table><tbody>${P(l).map(p=>{const m=newest(notesOf.player(p.id)),q=m.length?about(p,m):null;return `<tr><td style="width:34%">${link('players',p.id,p.name)}<div class="sub">${e(p.pos)}, ${p.age}</div></td><td>${q?`${e(q.text)}<div class="sub">${when(q.at)}, ${e(q.by)}</div>`:'<span class="sub">No notes</span>'}</td><td class="num">${p.surplus?money(p.surplus.mid):'–'}</td></tr>`}).join('')}</tbody></table>`;
-  return `${head(av(a,' big'),e(x.title),link('teams',a,full(a)))}
-  <div class="row">${x.pull?`<button class="main" data-do="pull">Mark withdrawn</button><button data-go="trades:${x.tr.id}">Open this offer</button>`:x.tr?`<button class="main" data-go="trades:${x.tr.id}">Open this offer</button>`:`<button class="main" data-do="startrec">Start this trade</button>`}${set?'<span class="sub">This is the next step</span>':'<button data-do="recstep">Make it the next step</button>'}<button data-do="skiprec">Skip</button></div>
-  ${x.ask?'':balance(x.x)}<dl>${fld('Fills',x.need?cap(x.need):'No listed need')}${x.ask?fld('Status','Not asked yet'):x.pull?'':worthFields(x.x,x.turn?0:x.chance)}${x.after?fld('If they say no',x.after,1):''}${fld('Next step now',n?`${e(n.text)} <span class="sub">${due(n.due)}</span>`:'None set',1)}${x.flags.length?fld('Heads up',x.flags.map(f=>`<div>${e(f)}</div>`).join(''),1):''}</dl>
+ recs(a){const x=recNow(a);if(!x)return '<p class="sub">Nothing to recommend here now</p>';const hot=x.ask?[]:[...shared(x.x,a),...depthLeft({id:0,...x.x},a).filter(y=>y.bad).map(y=>y.text)],o=bests()[a].filter(b=>!same(b,x.x)),n=S.next[a],set=n&&n.text===x.title,side=(l,h)=>`<h2>${h}</h2><table><tbody>${P(l).map(p=>{const m=newest(notesOf.player(p.id)),q=m.length?about(p,m):null;return `<tr><td style="width:34%">${link('players',p.id,p.name)}<div class="sub">${e(p.pos)}, ${p.age}</div></td><td>${q?`${e(q.text)}<div class="sub">${when(q.at)}, ${e(q.by)}</div>`:'<span class="sub">No notes</span>'}</td><td class="num">${p.surplus?money(p.surplus.mid):'–'}</td></tr>`}).join('')}</tbody></table>`;
+  return `${head(av(a,' big'),e(label(x)),link('teams',a,full(a)))}
+  <div class="row">${x.pull?`${tapButtons(x)}<button data-go="trades:${x.tr.id}">Open offer</button>`:x.tr?`${tapButtons(x)}<button data-go="trades:${x.tr.id}">Open offer</button>`:`${tapButtons(x)}<button data-do="startrec">${x.ask?'Start trade':'Change players'}</button>`}${set?'<span class="sub">This is the next step</span>':'<button data-do="recstep">Add as next step</button>'}<button data-do="skiprec">Hide</button></div>
+  ${x.ask?'':balance(x.x)}${tapWarn(x).map(f=>`<div class="late" style="margin-top:8px">${e(f)}</div>`).join('')}${x.after||x.flags.length||hot.length?`<dl>${hot.length||x.flags.length?fld('Heads up',red(hot)+x.flags.filter(f=>!hot.length||!/also in/.test(f)).map(f=>`<div>${e(f)}</div>`).join(''),1):''}${x.after?fld('Next best',x.after,1):''}</dl>`:''}
+  ${more(`${fld('Fills',x.need?cap(x.need):'No listed need')}${x.ask?fld('Status','Not asked yet'):x.pull?'':worthFields(x.x,x.turn?0:x.chance)}${fld('Next step now',n?`${e(n.text)} <span class="sub">${due(n.due)}</span>`:'None set',1)}`)}
   ${side(x.x.theirs,'We get')}${side(x.x.ours,'We give')}
-  ${o.length?`<h2>Other options with ${e(club[a].city)}</h2>${tradeTable(o,a)}`:''}
-  <h2>Notes from ${e(club[a].city)}</h2>${noteList(notesOf.club(a),'club')}`},
+  <h2>Notes from ${e(club[a].city)}</h2>${noteList(notesOf.club(a),'club')}
+  ${o.length?`<h2>Other options with ${e(club[a].city)}</h2>${tradeTable(o,a)}`:''}`},
  teams(a){const c=club[a],s=S.next[a],ed=ui.edit==='step',b=bests()[a],tr=S.trades.filter(t=>t.team===a),ps=D.players.filter(p=>p.team===a&&S.avail[p.id]);
   return `${head(av(a,' big'),e(full(a)),`${c.w}–${c.l}, ${e(c.posture.toLowerCase())}, ${c.forty} of 40 roster spots used`)}
-  ${recNow(a)?`<h2>Recommended</h2><div>${link('recs',a,recNow(a).title)}</div>`:''}
-  <h2>Next step</h2>${ed?`<div class="form"><div class="row" style="margin:0"><label class="g">Next step<input id="es" value="${e(s?s.text:'')}"></label></div><div class="row"><label>Due<input id="ed" type="date" value="${e(s?s.due.slice(0,10):S.now.slice(0,10))}"></label><label>Time<input id="eh" type="time" value="${e(s&&s.due.length>10?s.due.slice(11):'')}"></label><label>Owner<select id="eo">${OWN.map(o=>opt(o,o,s?s.by:'Director')).join('')}</select></label></div><div class="row"><button class="main" data-do="savestep">Save</button><button data-do="canceledit">Cancel</button></div></div>`
-   :s?`<div>${e(s.text)}</div><div class="sub">${due(s.due)} · ${e(s.by)}</div><div class="acts"><button class="a" data-do="donestep">Mark done</button><button class="a" data-do="editstep">Edit</button></div>`:`<button class="a" data-do="editstep">Set a next step</button>`}
+  ${recNow(a)?`<h2>Best trade</h2><div>${link('recs',a,label(recNow(a)))}</div>`:''}
+  <h2>Next step</h2>${ed?`<div class="form"><div class="row" style="margin:0"><label class="g">Next step<input id="es" value="${e(s?s.text:'')}"></label></div><div class="row"><label>Due<input id="ed" type="date" value="${e(s?s.due.slice(0,10):'')}"></label><label>Time<input id="eh" type="time" value="${e(s&&s.due.length>10?s.due.slice(11):'')}"></label><label>Owner<select id="eo">${OWN.map(o=>opt(o,o,s?s.by:'Director')).join('')}</select></label></div><div class="row"><button class="main" data-do="savestep">Save</button><button data-do="canceledit">Cancel</button></div></div>`
+   :s?`<div>${e(s.text)}</div><div class="sub">${s.due?due(s.due)+' · ':''}${e(s.by)}</div><div class="acts"><button class="a" data-do="donestep">Mark done</button><button class="a" data-do="editstep">Edit</button></div>`:`<button class="a" data-do="editstep">Set a next step</button>`}
   <h2>Notes <span class="sub">${notesOf.club(a).length||''}</span></h2>${noteForm()}${noteList(notesOf.club(a),'club')}
   <h2>Best trades</h2>${b.length?tradeTable(b,a):'<p class="sub">No trade here fills a need at a fair price</p>'}
   ${tr.length?`<h2>Offers</h2><table><tbody>${newest(tr).map(t=>`<tr><td>${link('trades',t.id,swap(t))}</td><td>${t.from==='Them'?'Theirs':'Ours'}</td><td>${e(t.status)}</td><td class="num">${tone(val(t.theirs,t.ours))}</td></tr>`).join('')}</tbody></table>`:''}
@@ -1151,38 +1226,41 @@ const rec={
   ${fld('40-man roster',p.forty?'On it':'Not on it')}${p.noTrade&&p.noTrade.includes(US)?fld('No-trade list','Can block a trade to us'):''}${p.stats?fld('This season',e(p.stats),1):''}</dl>
   ${tr.length?`<h2>Offers with ${e(last(p))}</h2><table><tbody>${tr.map(t=>`<tr><td>${link('trades',t.id,`${club[t.team].city}: ${swap(t)}`)}</td><td>${e(t.status)}</td></tr>`).join('')}</tbody></table>`:''}
   ${p.byYear.length?`<h2>Surplus value by year</h2><table><thead><tr><th>Year</th><th class="num">Wins</th><th class="num">Worth</th><th class="num">Salary</th><th class="num">Surplus</th></tr></thead><tbody>${p.byYear.map(y=>`<tr><td>${y.year}</td><td class="num">${y.war==null?'–':(+y.war).toFixed(1)}</td><td class="num">${money(y.value)}</td><td class="num">${money(y.salary)}${y.e?' <span class="sub">est.</span>':''}</td><td class="num">${money(y.value-y.salary)}</td></tr>`).join('')}${(d=>Math.abs(d)>=.05?`<tr><td colspan="4">Extra that buyers pay in July</td><td class="num">${nice(d)}</td></tr>`:'')(p.surplus?p.surplus.mid-p.byYear.reduce((n,y)=>n+y.value-y.salary,0):0)}${p.surplus?`<tr><td colspan="4"><b>Surplus value</b></td><td class="num"><b>${money(p.surplus.mid)}</b></td></tr>`:''}</tbody></table>`:''}`},
- trades(id){if(ui.deal)return newDeal();const t=S.trades.find(t=>t.id==id);if(!t)return '<p class="sub">Pick a trade</p>';const v=val(t.theirs,t.ours),sum=(l,f)=>P(l).reduce((n,p)=>n+(f(p)||0),0),sal=sum(t.theirs,p=>p.owed2026)-sum(t.ours,p=>p.owed2026),pr=[...clash(t),...Rules.planProblems(P(t.theirs),P(t.ours),D.plan)],fill=[...new Set(P(t.theirs).map(p=>plan().needs.find(n=>p.level==='MLB'&&n.positions.includes(p.pos))).filter(Boolean).map(n=>n.label))];
+ trades(id){const t=S.trades.find(t=>t.id==id);if(!t)return '<p class="sub">Pick a trade</p>';const v=val(t.theirs,t.ours),sum=(l,f)=>P(l).reduce((n,p)=>n+(f(p)||0),0),sal=sum(t.theirs,p=>p.owed2026)-sum(t.ours,p=>p.owed2026),pr=[...clash(t),...Rules.planProblems(P(t.theirs),P(t.ours),D.plan)],fill=[...new Set(P(t.theirs).map(p=>plan().needs.find(n=>p.level==='MLB'&&n.positions.includes(p.pos))).filter(Boolean).map(n=>n.label))];
   const side=(k,h,a)=>`<h2>${h}</h2><table><tbody>${P(t[k]).map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.pos)}, ${p.age}</td><td class="num">${p.surplus?money(p.surplus.mid):'–'}</td><td class="num"><button class="a" data-out="${k}:${p.id}" aria-label="Remove ${e(p.name)}">Remove</button></td></tr>`).join('')||'<tr><td class="sub">Nobody yet</td></tr>'}</tbody></table><div class="row"><input data-in="${k}" data-club="${a}" list="dl" placeholder="Add a player" aria-label="Add a player: ${h}"></div>`;
   const ids=[...t.theirs,...t.ours],n=S.notes.filter(n=>n.playerIds.some(i=>ids.includes(i))&&(n.team===t.team||n.team===US));
   return `${head(av(t.team,' big'),e(swap(t)),`${link('teams',t.team,full(t.team))}, ${t.from==='Them'?'their offer':'our offer'}`)}${nextFor(t)}${balance(t)}
-  <dl>${fld('Status',`<select data-tstat="${t.id}" aria-label="Status">${['Not sent','Waiting on them','Waiting on us','Agreed','Declined','Countered','Withdrawn',...(t.status==='Closed'?['Closed']:[])].map(o=>opt(o,o,t.status)).join('')}</select>`)}${fld('Chance of a yes',`<select data-chance="${t.id}" aria-label="Chance of a yes">${LIKE.map((o,i)=>opt(String(i),o,String(t.chance||0))).join('')}</select>`)}${fld('Fills',fill.length?cap(F.list(fill)):'No listed need')}${worthFields(t)}${fld('Salary added',`${nice(sal)} <span class="sub">limit ${money(D.plan.maxSalaryAdded)}</span>${(l=>l.length?`<div class="sub">Includes an estimate for ${e(F.list(l.map(last)))}</div>`:'')(P([...t.theirs,...t.ours]).filter(p=>p.est))}`)}${t.due?fld('They need an answer',due(t.due)):''}${pr.length?fld('Heads up',`${pr.map(x=>`<div class="late">${e(x)}</div>`).join('')}`,1):''}</dl>
-  ${offerLog(t)}
+  <dl>${fld('Status',`<select data-tstat="${t.id}" aria-label="Status">${['Not sent','Waiting on them','Waiting on us','Agreed','Declined','Countered','Withdrawn',...(t.status==='Closed'?['Closed']:[])].map(o=>opt(o,o,t.status)).join('')}</select>`)}${fld('Chance of a yes',`<select data-chance="${t.id}" aria-label="Chance of a yes">${LIKE.map((o,i)=>opt(String(i),o,String(t.chance||0))).join('')}</select>`)}${t.due?fld('They need an answer',due(t.due)):''}${pr.length?fld('Heads up',`${pr.map(x=>`<div class="late">${e(x)}</div>`).join('')}`,1):''}</dl>
+  ${more(`${fld('Fills',fill.length?cap(F.list(fill)):'No listed need')}${worthFields(t)}${fld('Salary added',`${nice(sal)} <span class="sub">limit ${money(D.plan.maxSalaryAdded)}</span>${(l=>l.length?`<div class="sub">Includes an estimate for ${e(F.list(l.map(last)))}</div>`:'')(P([...t.theirs,...t.ours]).filter(p=>p.est))}`)}`)}
   ${side('theirs','We get',t.team)}${side('ours','We give',US)}
-  <h2>Notes on these players <span class="sub">${n.length||''}</span></h2>${noteList(n,'trade')}`}};
-function draw(){
-  $('#N').innerHTML=['recs','team','teams','players','trades','notes'].map(t=>`<button data-tab="${t}"${ui.tab===t?' aria-current="page"':''}>${t==='recs'?'Recommended':t==='team'?'Our team':t[0].toUpperCase()+t.slice(1)}</button>`).join('');
-  $('#T').innerHTML=`<label>Plan <select data-lean aria-label="Plan">${['Lean buy','Both','Lean sell'].map(o=>opt(o,leanName(o),S.lean)).join('')}</select></label><span>Nationals <b>${club[US].w}–${club[US].l}, ${club[US].wcgb} out of a wild card</b></span><span>Needs <b>${plan().needs.filter(n=>!n.filledBy).map(n=>n.label).join(', ')||(S.needs.length?'all filled':'none set')}</b></span><span>Deadline <b>${day(D.deadline)}, ${time(D.deadline)}</b></span><span>Values from <b>${day(D.run)}, ${time(D.run)}</b></span><span>Sample data</span>`;
-  const r=drawList();let id=ui.id[ui.tab];if(id==null&&r.length){id=ui.id[ui.tab]=r[0].id;const x=$('#L tbody tr[data-row]');x&&x.classList.add('on')}
-  $('#R').innerHTML=`<button id="back" class="a" data-do="back">Back to ${ui.tab==='recs'?'recommended':ui.tab==='team'?'our team':ui.tab}</button>`+(id==null&&!ui.note&&!ui.deal?'':cards(rec[ui.tab](id)));if(ui.deal||ui.note&&ui.tab==='notes')for(const x of document.querySelectorAll('#L tr.on'))x.classList.remove('on')}
+  <h2>Notes on these players <span class="sub">${n.length||''}</span></h2>${noteList(n,'trade')}
+  ${offerLog(t)}`}};
+function draw(){useRules();
+  $('#N').innerHTML=['recs','trades','teams','players','team','rules'].map(t=>`<button data-tab="${t}"${ui.tab===t?' aria-current="page"':''}>${t==='recs'?'Home':t==='rules'?'Settings':t==='team'?'Our team':t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+  $('#T').innerHTML=`<label>Plan <select data-lean aria-label="Plan">${['Lean buy','Both','Lean sell'].map(o=>opt(o,leanName(o),S.lean)).join('')}</select></label><span>Needs <b>${plan().needs.filter(n=>!n.filledBy).map(n=>n.label).join(', ')||(S.needs.length?'all filled':'none set')}</b></span><span>Deadline <b>${day(D.deadline)}, ${time(D.deadline)}</b></span>`;
+  const r=drawList();let id=ui.id[ui.tab];document.body.classList.toggle('home',/^r/.test(ui.tab));document.body.classList.toggle('open',id!=null);if(id==null&&r.length){id=ui.id[ui.tab]=r[0].id;const x=$('#L tbody tr[data-row]');x&&x.classList.add('on')}
+  $('#R').innerHTML=`<button id="back" class="a" data-do="back">Back to ${ui.tab==='recs'?'home':ui.tab==='rules'?'settings':ui.tab==='team'?'our team':ui.tab}</button>`+(id==null?'':cards(rec[ui.tab](id)))}
 /** Keeps the address in step. Some viewers and phones refuse this, and the page works the same without it. */
 const address=h=>{try{history.replaceState(null,'','#'+h)}catch(_){}};
-function go(t,id){drop(t==='trades'&&id!=null?+id:null);if(t!==ui.tab){ui.q='';ui.cap=150}if(!(ui.hold&&t==='trades'&&id==ui.hold.id))ui.hold=null;ui.tab=t;ui.edit=null;ui.note=null;ui.deal=0;if(id!=null){ui.id[t]=/^(teams|recs|team)$/.test(t)?id:+id;document.body.classList.add('rec')}else document.body.classList.remove('rec');const y=$('#L').scrollTop,keep=id!=null;draw();if(keep)$('#L').scrollTop=y;$('#R').scrollTop=0;$('#M').scrollTop=0;address(t+(id!=null?'/'+id:''))}
+function go(t,id){if(t==='recs'){if(id==null){ui.id.recs=null;ui.group=0}else if(recNow(id))ui.group=recNow(id).ask?2:0}drop(t==='trades'&&id!=null?+id:null);if(t!==ui.tab){ui.q='';ui.cap=150}if(!(ui.hold&&t==='trades'&&id==ui.hold.id))ui.hold=null;ui.tab=t;ui.edit=null;ui.note=null;ui.deal=null;box();if(id!=null){ui.id[t]=/^(teams|recs|team)$/.test(t)?id:+id;document.body.classList.add('rec')}else document.body.classList.remove('rec');const y=$('#L').scrollTop,keep=id!=null;draw();if(keep)$('#L').scrollTop=y;$('#R').scrollTop=0;$('#M').scrollTop=0;address(t+(id!=null?'/'+id:''))}
 
 /* ---------- note box ---------- */
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),flat=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function hear(text){const x=flat(text),all=ui.tab==='notes',at=all&&ui.note?ui.note.team:US,teams=all?[at,US]:ui.tab==='teams'?[ui.id.teams,US]:[byId[ui.id.players].team,US],by={};
-  for(const p of D.players)if(teams.includes(p.team)||all&&(at===US||at.startsWith('pos:'))&&x.includes(flat(p.name))){const l=flat(last(p)).replace(/ (Jr\.|Sr\.|II|III|IV)$/,'');if(l.length<3)continue;const f=x.includes(flat(p.name)),m=f||new RegExp(`(^|[^A-Za-z])${l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![A-Za-z])`).test(x);if(m){const w=(f?1e4:0)+(S.avail[p.id]?1e3:0)+(p.surplus?p.surplus.mid:-99);if(!by[l]||w>by[l][1])by[l]=[p.id,w]}}
+function hear(text){const x=flat(text),all=boxed(),at=all?ui.note.team:US,teams=all?[at,US]:ui.tab==='teams'?[ui.id.teams,US]:[byId[ui.id.players].team,US],by={};
+  for(const p of D.players)if(teams.includes(p.team)||all&&at===US&&x.includes(flat(p.name))){const l=flat(last(p)).replace(/ (Jr\.|Sr\.|II|III|IV)$/,'');if(l.length<3)continue;const f=x.includes(flat(p.name)),m=f||new RegExp(`(^|[^A-Za-z])${l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![A-Za-z])`).test(x);if(m){const w=(f?1e4:0)+(S.avail[p.id]?1e3:0)+(p.surplus?p.surplus.mid:-99);if(!by[l]||w>by[l][1])by[l]=[p.id,w]}}
   return Object.values(by).map(v=>v[0]).sort((a,b)=>(byId[a].team===US)-(byId[b].team===US))}
-function openNote(text){const own=ui.tab==='players';ui.note={text,open:true,ids:own?[ui.id.players]:[],said:{},off:[],by:'Director',who:'Assistant GM',team:US,step:'',due:''}}
+function openNote(text){const own=ui.tab==='players';ui.note={text,open:true,ids:own?[ui.id.players]:[],said:{},off:[],pin:own?[ui.id.players]:[],by:'Director',who:'Assistant GM',team:US,step:'',due:''}}
 document.addEventListener('input',ev=>{const t=ev.target;
   if(t.id==='q'){ui.q=t.value;ui.cap=150;drawList()}
-  else if(t.id==='nt'){if(!ui.note)openNote('');const f=ui.note;f.text=t.value;const h=hear(f.text).filter(i=>!f.off.includes(i)),ids=ui.tab==='players'?[...new Set([ui.id.players,...h])]:h;if(ids.join()!==f.ids.join()||$('#nx').hidden){f.ids=ids;f.open=true;$('#nx').hidden=false;$('#nx').innerHTML=noteExtra()}}
+  else if(t.id==='nt'){if(!ui.note)openNote('');const f=ui.note;f.text=t.value;const h=hear(f.text).filter(i=>!f.off.includes(i)),ids=[...new Set([...f.pin.filter(i=>!f.off.includes(i)),...h])];if(ids.join()!==f.ids.join()||$('#nx').hidden){f.ids=ids;f.open=true;$('#nx').hidden=false;$('#nx').innerHTML=noteExtra()}}
   else if(t.dataset.nf&&ui.note)ui.note[t.dataset.nf]=t.value;
+  else if(t.dataset.din){const k=t.dataset.din,q=norm(t.value),l=D.players.filter(p=>p.team===t.dataset.club&&p.surplus&&!ui.deal[k].includes(p.id)),hit=l.find(p=>p.name===t.value);if(hit){ui.deal[k].push(hit.id);box(`#O [data-din=${k}]`);return}$('#dl').innerHTML=l.filter(p=>!q||norm(p.name).includes(q)).slice(0,40).map(p=>`<option value="${e(p.name)}">${e(p.pos)}, ${money(p.surplus.mid)}</option>`).join('')}
   else if(t.dataset.in){const q=norm(t.value),tr=S.trades.find(x=>x.id==ui.id.trades);$('#dl').innerHTML=D.players.filter(p=>p.team===t.dataset.club&&p.surplus&&!tr[t.dataset.in].includes(p.id)&&(!q||norm(p.name).includes(q))).slice(0,40).map(p=>`<option value="${e(p.name)}">${e(p.pos)}, ${money(p.surplus.mid)}</option>`).join('');add(t)}});
 function add(t){const p=D.players.find(p=>p.team===t.dataset.club&&p.name===t.value&&p.surplus),tr=S.trades.find(x=>x.id==ui.id.trades);if(p&&!tr[t.dataset.in].includes(p.id))act(`Added ${p.name}`,()=>S.trades.find(x=>x.id==ui.id.trades)[t.dataset.in].push(p.id))}
-document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
-  if(d.set){ui[d.set]=t.value;ui.cap=150;drawList()}
-  else if(d.nf==='team'&&ui.tab==='notes'&&ui.note){const f=ui.note;f.team=t.value;f.ids=hear(f.text).filter(i=>!f.off.includes(i));$('#nx').innerHTML=noteExtra();$('#nx [data-nf=team]').focus()}
+document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(d.rule){const y=$('#M').scrollTop,k=d.rule;setRules('Rule changed',{[k]:+t.value});$('#M').scrollTop=y;const f=$(`[data-rule=${k}]`);if(f)f.focus();return}
+  if(t.id==='dt'){ui.deal.team=t.value;ui.deal.theirs=[];box('#O [data-din=theirs]')}else if(t.id==='df')ui.deal.from=t.value;
+  else if(d.set){ui[d.set]=t.value;ui.cap=150;drawList()}
+  else if(d.nf==='team'&&boxed()){const f=ui.note;f.team=t.value;f.ids=[...new Set([...f.pin,...hear(f.text)])].filter(i=>!f.off.includes(i));$('#nx').innerHTML=noteExtra();$('#nx [data-nf=team]').focus()}
   else if(d.said&&ui.note)ui.note.said[d.said]=t.value;
   else if(d.avail){const p=byId[d.avail];act(`${p.name}: ${t.value}`,()=>{if(/^Not (asked|offered)$/.test(t.value))delete S.avail[p.id];else S.avail[p.id]={value:t.value,by:'Director',at:S.now}})}
   else if('lean' in d)act(`Plan set to ${leanName(t.value).toLowerCase()}`,()=>{S.lean=t.value;ui.id.recs=null});
@@ -1190,49 +1268,66 @@ document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
   else if(d.chance)act('Chance saved',()=>S.trades.find(x=>x.id==d.chance).chance=+t.value);
   else if(d.tstat)mark(S.trades.find(x=>x.id==d.tstat),t.value)});
 document.addEventListener('focusin',ev=>{if(ev.target.dataset.in)ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
-document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset.row){ev.preventDefault();go(ui.tab,ev.target.dataset.row)}
+document.addEventListener('toggle',ev=>{if(ev.target.dataset&&'more' in ev.target.dataset)ui.more=ev.target.open},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#O').hidden)DO.closebox();if((ev.key==='Enter'||ev.key===' ')&&(ev.target.dataset.row||ev.target.dataset.offer)){ev.preventDefault();const o=ev.target.dataset;o.offer?go('trades',o.offer):go(ui.tab,o.row)}
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='nt'&&ui.note)DO.savenote();});
-function start(a,x){ui.note=null;ui.deal=0;drop();const id=Math.max(0,...S.trades.map(t=>t.id))+1;ui.tab='trades';ui.id.trades=id;ui.q='';document.body.classList.add('rec');const sib=S.trades.filter(t=>t.team===a&&t.theirs.some(i=>x.theirs.includes(i))).pop(),them=x.from==='Them';act(x.msg||'Trade started',()=>{if(them)for(const t of S.trades)if(t.talk===x.talk&&!shut(t)&&t.status!=='Not sent')t.status='Countered';S.trades.push({id,...(x.theirs.length||x.ours.length?{}:{blank:1}),talk:x.talk||(sib?sib.talk:id),team:a,theirs:[...x.theirs],ours:[...x.ours],from:them?'Them':'Us',status:them?'Waiting on us':'Not sent',due:'',at:S.now,chance:them?5:x.chance||0})});$('#R').scrollTop=0}
+/** Records an offer without leaving the page. */
+function create(a,x,them){const id=Math.max(0,...S.trades.map(t=>t.id))+1,sib=S.trades.filter(t=>t.team===a&&t.theirs.some(i=>x.theirs.includes(i))).pop(),t={id,talk:sib?sib.talk:id,team:a,theirs:[...x.theirs],ours:[...x.ours],from:them?'Them':'Us',status:them?'Waiting on us':'Not sent',due:'',at:S.now,chance:them?5:x.chance||0};S.trades.push(t);return t}
+/** What one press on a recommendation records. */
+const oneTap=x=>x.ask||/^(Hold off|Follow up)/.test(x.title)?null:x.pull?['Withdrawn','Mark withdrawn']:x.turn?['Declined','Mark declined']:x.tr&&x.tr.from==='Them'?['Agreed','Mark agreed']:['Waiting on them','Mark sent'];
+const tapWarn=x=>ui.hold&&ui.hold.rec===x.id?early({id:0,team:x.id,theirs:x.x.theirs,ours:x.x.ours}):[];
+const tapButtons=x=>{const o=oneTap(x);return !o?'':tapWarn(x).length?`<button data-mark="${x.id}">${o[0]==='Agreed'?'Agree anyway':'Send anyway'}</button><button class="main" data-do="hold">Not yet</button>`:`<button class="main" data-mark="${x.id}">${o[1]}</button>`};
+function start(a,x){ui.note=null;ui.deal=null;drop();const id=Math.max(0,...S.trades.map(t=>t.id))+1;ui.tab='trades';ui.id.trades=id;ui.q='';document.body.classList.add('rec');const sib=S.trades.filter(t=>t.team===a&&t.theirs.some(i=>x.theirs.includes(i))).pop(),them=x.from==='Them';act(x.msg||'Trade started',()=>{if(them)for(const t of S.trades)if(t.talk===x.talk&&!shut(t)&&t.status!=='Not sent')t.status='Countered';S.trades.push({id,...(x.theirs.length||x.ours.length?{}:{blank:1}),talk:x.talk||(sib?sib.talk:id),team:a,theirs:[...x.theirs],ours:[...x.ours],from:them?'Them':'Us',status:them?'Waiting on us':'Not sent',due:'',at:S.now,chance:them?5:x.chance||0})});$('#R').scrollTop=0}
 /** A yes ends every other offer with that team. Offers elsewhere that need the same players come up as the next thing to do. */
 function mark(t,v,sure){
   if(!sure&&/^(Waiting on them|Agreed)$/.test(v)&&early(t).length){ui.hold={id:t.id,v};if(ui.tab!=='trades'||ui.id.trades!=t.id)return go('trades',t.id);draw();return}
   ui.hold=null;const rest=v==='Agreed'?S.trades.filter(x=>x.team===t.team&&x.id!==t.id&&!shut(x)):[],talks=S.trades.filter(x=>x.talk===t.talk&&x.id!==t.id),theirs=t.from==='Us'?talks.filter(x=>x.from==='Them').pop():null;
   act(`Trade marked ${v.toLowerCase()}${rest.length?`. ${theirWord(t.team)} other offer${rest.length>1?'s':''} closed`:''}`,()=>{for(const x of rest)x.status='Closed';if(v==='Agreed'){delete S.next[t.team]}t.status=v;
     /* Our counter answers their offer. If the counter ends without a deal, their offer is open again. */
-    if(theirs&&v==='Waiting on them'&&theirs.status==='Waiting on us'){theirs.status='Countered';const n=S.next[t.team];S.next[t.team]={text:'Get their answer to our counter',due:theirs.due||(n?n.due:S.now.slice(0,10)),by:n?n.by:'Director'}}
-    else if(theirs&&/^(Declined|Withdrawn|Not sent)$/.test(v)&&theirs.status==='Countered'&&!talks.some(x=>x.from==='Us'&&!shut(x)&&x.status!=='Not sent')){theirs.status='Waiting on us';S.next[t.team]={text:'Answer their offer',due:theirs.due||S.now.slice(0,10),by:(S.next[t.team]||{}).by||'Director'}}})}
-const DO={
+    if(theirs&&v==='Waiting on them'&&theirs.status==='Waiting on us'){theirs.status='Countered';const n=S.next[t.team];S.next[t.team]={text:'Get their answer to our counter',due:theirs.due||'',by:n?n.by:'Director'}}
+    else if(theirs&&/^(Declined|Withdrawn|Not sent)$/.test(v)&&theirs.status==='Countered'&&!talks.some(x=>x.from==='Us'&&!shut(x)&&x.status!=='Not sent')){theirs.status='Waiting on us';S.next[t.team]={text:'Answer their offer',due:theirs.due||'',by:(S.next[t.team]||{}).by||'Director'}}})}
+const DO={quick(i,v){const t=S.trades.find(x=>x.id===i);if(t)mark(t,v,1)},
+ firstrules(){setRules('Starting rules are back',{...FIRST})},
+ 
  asks(){ui.asks=1;drawList()},sent(){mark(S.trades.find(t=>t.id==ui.id.trades),'Waiting on them')},
  counter(){const t=S.trades.find(t=>t.id==ui.id.trades);start(t.team,{...t,from:'Us',msg:'Counter started. Change the players, then mark it sent'})},
  theircounter(){const t=S.trades.find(t=>t.id==ui.id.trades);start(t.team,{...t,from:'Them',msg:'Their counter logged. Change the players to match'})},
+ markrec(a){const x=recNow(a),o=x&&oneTap(x);if(!o)return;const sure=ui.hold&&ui.hold.rec===a;if(!sure&&o[0]==='Agreed'&&early({id:0,team:a,theirs:x.x.theirs,ours:x.x.ours}).length){ui.hold={rec:a};draw();return}
+   const was=JSON.stringify(S),y=$('#L').scrollTop,m=$('#M').scrollTop;let t=x.tr;if(!t){t=create(a,{...x.x,chance:x.chance});record(JSON.parse(was))}ui.hold=null;mark(t,o[0],1);undo=was;if(!recNow(ui.id.recs)){ui.id.recs=null;document.body.classList.remove('rec');draw()}$('#L').scrollTop=y;$('#M').scrollTop=m},
  hold(){ui.hold=null;draw()},anyway(){const h=ui.hold;mark(S.trades.find(t=>t.id===h.id),h.v,1)},
  pull(){const x=recNow(ui.id.recs);ui.id.recs=null;document.body.classList.remove('rec');mark(x.tr,'Withdrawn')},
  startrec(){const a=ui.id.recs;start(a,{theirs:recNow(a).x.theirs,ours:recNow(a).x.ours,chance:recNow(a).chance})},
- recstep(){const a=ui.id.recs,x=recNow(a),n=S.next[a];act(`Next step set for ${club[a].city}`,()=>S.next[a]={text:x.title,due:x.due||(n&&n.due>=S.now.slice(0,10)?n.due:S.now.slice(0,10)),by:n?n.by:'Director'})},
- skiprec(){const a=ui.id.recs,x=recNow(a);act('Skipped',()=>{S.skip=[...(S.skip||[]),(x.pull?'pull':'')+Rules.sideKey(a,x.x.theirs,x.x.ours)]});if(!recNow(a)){ui.id.recs=null;document.body.classList.remove('rec');draw()}},
- undo(){S=JSON.parse(undo);best=null;drop(ui.tab==='trades'?ui.id.trades:null);save();if(ui.tab==='trades'&&!S.trades.some(t=>t.id==ui.id.trades))ui.id.trades=null;if(!S.notes.some(n=>n.id===ui.id.notes))ui.id.notes=null;draw();$('#toast').hidden=true},
- more(){ui.cap+=300;drawList()},back(){document.body.classList.remove('rec');ui.note=null;ui.deal=0;drop();draw();address(ui.tab)},
+ recstep(){const a=ui.id.recs,x=recNow(a),n=S.next[a];act(`Next step set for ${club[a].city}`,()=>S.next[a]={text:x.title,due:x.due||'',by:n?n.by:'Director'})},
+ skiprec(){const a=ui.id.recs,x=recNow(a);act('Hidden',()=>{S.skip=[...(S.skip||[]),(x.pull?'pull':'')+Rules.sideKey(a,x.x.theirs,x.x.ours)]});if(!recNow(a)){ui.id.recs=null;document.body.classList.remove('rec');draw()}},
+ undo(){S=JSON.parse(undo);best=null;drop(ui.tab==='trades'?ui.id.trades:null);save();if(ui.tab==='trades'&&!S.trades.some(t=>t.id==ui.id.trades))ui.id.trades=null;draw();$('#toast').hidden=true},
+ more(){ui.cap+=300;drawList()},back(){document.body.classList.remove('rec');if(ui.tab==='recs')ui.id.recs=null;ui.note=null;drop();draw();address(ui.tab)},
  editstep(){ui.edit='step';draw();$('#es').focus()},canceledit(){ui.edit=null;draw()},
- savestep(){const x=$('#es').value.trim(),a=ui.id.teams,v={text:x,due:$('#ed').value+($('#eh').value?'T'+$('#eh').value:''),by:$('#eo').value};if(!x||!$('#ed').value){(x?$('#ed'):$('#es')).focus();return}ui.edit=null;act('Next step saved',()=>S.next[a]=v)},
+ savestep(){const x=$('#es').value.trim(),a=ui.id.teams,v={text:x,due:$('#ed').value+($('#ed').value&&$('#eh').value?'T'+$('#eh').value:''),by:$('#eo').value};if(!x){$('#es').focus();return}ui.edit=null;act('Next step saved',()=>S.next[a]=v)},
  donestep(){const a=ui.id.teams;act('Next step done',()=>delete S.next[a])},
- newnote(){if(ui.note&&ui.tab==='notes'){$('#nt').focus();return}go('notes');openNote('');document.body.classList.add('rec');draw();$('#nt').focus()},
- newtrade(){go('trades');ui.deal=1;document.body.classList.add('rec');draw();$('#dt').focus()},
- canceldeal(){ui.deal=0;document.body.classList.remove('rec');draw()},
- savedeal(){const a=$('#dt').value,from=$('#df').value;if(!a){$('#dt').focus();return}ui.deal=0;start(a,{theirs:[],ours:[],from,msg:'Trade added. Now add the players'});address('trades/'+ui.id.trades);$('[data-in=theirs]').focus()},
- cancelnote(){ui.note=null;if(ui.tab==='notes')document.body.classList.remove('rec');draw()},
- savenote(){const f=ui.note,c=ui.tab==='teams',x=f.text.trim();if(!x){$('#nt').focus();return}const pos=!c&&f.team.startsWith('pos:')?f.team.slice(4):'',team=c?ui.id.teams:pos?US:f.team,call=c||ui.tab==='notes'&&team!==US,ty=[],sets={};
+ newnote(){if(ui.note&&!ui.note.box&&ui.note.text.trim()){$('#nt').focus();return}const h=here();openNote('');Object.assign(ui.note,{box:1,team:h.team,ids:h.ids,pin:h.ids});ui.deal=null;box()},
+ newtrade(){const h=here(),k=h.ids[0],u=k&&byId[k].team===US;ui.note=null;ui.deal={team:h.team===US?'':h.team,from:'Us',theirs:k&&!u&&byId[k].surplus?[k]:[],ours:k&&u&&byId[k].surplus?[k]:[]};box()},
+ savedeal(){const x=ui.deal;if(!x.team){$('#dt').focus();return}if(!x.theirs.length&&!x.ours.length){$('[data-din]').focus();return}ui.deal=null;box();let t;act(`Trade added with ${club[x.team].city}`,()=>t=create(x.team,x,x.from==='Them'));$('#toast').insertAdjacentHTML('beforeend',`<button data-go="trades:${t.id}">Open</button>`)},
+ closebox(){ui.note=null;ui.deal=null;box()},
+ cancelnote(){const b=boxed();ui.note=null;b?box():draw()},
+ savenote(){const f=ui.note,x=f.text.trim(),b=boxed();if(!x){$('#nt').focus();return}const team=ui.tab==='teams'&&!b?ui.id.teams:f.team,call=team!==US&&(b||ui.tab==='teams'),ty=[],sets={};
+   if(b&&team===US&&!f.ids.length){$('#ne').hidden=false;return}
    for(const i of f.ids){const v=f.said[i];if(v==='want')ty.push('Interest');else if(v)sets[i]=v}if(Object.keys(sets).length)ty.push('Available');if(team===US)ty.push('Our view');
-   const ids=f.ids,id=Math.max(...S.notes.map(n=>n.id))+1;ui.note=null;if(ui.tab==='notes'){ui.id.notes=id;ui.kind=ui.from=''}act('Note saved',()=>{S.notes.push({id,team,...(pos?{pos}:{}),types:ty.length?[...new Set(ty)]:['General'],text:x,playerIds:ids,at:S.now,by:f.by,who:call?f.who.replace(/^(Assistant|Pro)/,m=>'their '+m.toLowerCase()).replace(/^GM$/,'their GM'):'',how:call?'Call':'',sets:Object.keys(sets).length?sets:null,mine:1});
-    for(const i in sets)S.avail[i]={value:sets[i],by:f.by,at:S.now};if(c&&f.step.trim())S.next[team]={text:f.step.trim(),due:f.due||S.now.slice(0,10),by:f.by}})}};
-document.addEventListener('click',ev=>{const b=ev.target.closest('button,select,tr[data-row]');if(!b||b.tagName==='SELECT')return;const d=b.dataset;
+   const ids=f.ids,id=Math.max(...S.notes.map(n=>n.id))+1;ui.note=null;if(b)box();act(b?`Note saved to ${team===US?names(ids):club[team].city}`:'Note saved',()=>{S.notes.push({id,team,types:ty.length?[...new Set(ty)]:['General'],text:x,playerIds:ids,at:S.now,by:f.by,who:call?f.who.replace(/^(Assistant|Pro)/,m=>'their '+m.toLowerCase()).replace(/^GM$/,'their GM'):'',how:call?'Call':'',sets:Object.keys(sets).length?sets:null,mine:1});
+    for(const i in sets)S.avail[i]={value:sets[i],by:f.by,at:S.now};if(call&&f.step.trim())S.next[team]={text:f.step.trim(),due:f.due||'',by:f.by}})}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('button,select,[data-row],[data-offer]');if(!b||b.tagName==='SELECT')return;const d=b.dataset;
   if(d.go){ev.stopPropagation();const [t,i]=d.go.split(':');go(t,i)}
+  else if(d.group){ui.group=+d.group;ui.id.recs=null;document.body.classList.remove('rec');draw();$('#M').scrollTop=0;$('#L').scrollTop=0}
+  else if(d.offer)go('trades',d.offer);
+  else if(d.quick){const [i,v]=d.quick.split(':'),y=$('#M').scrollTop,was=ui.tab;DO.quick(+i,v);$('#M').scrollTop=y}
   else if(d.tab)go(d.tab);
   else if(d.do)DO[d.do]();
   else if(d.sort){const s=ui.sort[ui.tab];ui.sort[ui.tab]=s[0]===d.sort?[s[0],-s[1]]:[d.sort,['worth','value','note','trade','at','wins'].includes(d.sort)?-1:1];drawList()}
+  else if(d.dout){const [k,i]=d.dout.split(':');ui.deal[k]=ui.deal[k].filter(x=>x!=i);box(`#O [data-din=${k}]`)}
+  else if(d.mark){DO.markrec(d.mark)}
   else if(d.drop){ui.note.off.push(+d.drop);ui.note.ids=ui.note.ids.filter(i=>i!=d.drop);$('#nx').innerHTML=noteExtra()}
-  else if(d.del){if(ui.tab==='notes'&&ui.id.notes==d.del){ui.id.notes=null;document.body.classList.remove('rec')}act('Note deleted',()=>S.notes=S.notes.filter(n=>n.id!=d.del))}
+  else if(d.del){act('Note deleted',()=>S.notes=S.notes.filter(n=>n.id!=d.del))}
   else if(d.out){const [k,i]=d.out.split(':');act(`Removed ${byId[i].name}`,()=>{const t=S.trades.find(t=>t.id==ui.id.trades);t[k]=t[k].filter(x=>x!=i)})}
   else if(d.start){const [a,i]=d.start.split(':');start(a,bests()[a][i])}
   else if(d.row)go(ui.tab,d.row)});
-{const m=location.hash.replace('#clubs','#teams').match(/^#(recs|teams?|players|trades|notes)(?:\/(\w+))?$/),ok=m&&m[2]&&(m[1]==='recs'?recs().some(c=>c.id===m[2]):m[1]==='team'?POSN[m[2]]:m[1]==='teams'?clubs.some(c=>c.abbr===m[2]):m[1]==='players'?byId[m[2]]:m[1]==='notes'?S.notes.some(n=>n.id==m[2]):S.trades.some(t=>t.id==m[2]));m?go(m[1],ok?m[2]:null):draw()}
+{const m=location.hash.replace('#clubs','#teams').match(/^#(recs|teams?|players|trades|rules)(?:\/(\w+))?$/),ok=m&&m[2]&&(m[1]==='recs'?recs().some(c=>c.id===m[2]):m[1]==='team'?POSN[m[2]]:m[1]==='teams'?clubs.some(c=>c.abbr===m[2]):m[1]==='players'?byId[m[2]]:S.trades.some(t=>t.id==m[2]));m?go(m[1],ok?m[2]:null):draw()}
 </script></body></html>
