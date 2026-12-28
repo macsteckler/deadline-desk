@@ -13,6 +13,12 @@ b{font-weight:500}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{background:var(--field);border:1px solid var(--edge);border-radius:6px;padding:0 8px;height:32px;min-width:0}
 textarea{padding:8px;height:auto}
+/* One look in every browser. These stay real selects, so phone pickers and the keyboard work as usual. */
+input,select,textarea{-webkit-appearance:none;appearance:none;box-shadow:none}
+select,input[list]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23465066' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;text-overflow:ellipsis}
+select{cursor:pointer}select:hover,input:hover,textarea:hover{border-color:var(--sub)}select option{background:var(--field);color:var(--ink)}
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none}input[type=date],input[type=time]{line-height:normal}input::-webkit-date-and-time-value{text-align:left}
+input[list]::-webkit-calendar-picker-indicator,input[list]::-webkit-list-button{opacity:0;cursor:pointer}
 button{cursor:pointer;background:var(--card);color:var(--link);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);border-radius:6px;padding:0 16px;height:32px;transition:background-color .14s cubic-bezier(.22,1,.36,1)}
 button:hover{background:var(--raised)}
 button.a{background:none;border:0;padding:0;height:auto;text-align:left}
@@ -44,7 +50,7 @@ td{padding:8px;vertical-align:top;overflow-wrap:anywhere}.wh td:first-child,.wh 
 #L th:first-child,#L td:first-child{padding-left:16px}#L th:last-child,#L td:last-child{padding-right:16px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #L tbody tr{cursor:pointer}#L tbody tr.grp,#L tbody tr.grp:hover td{cursor:default;background:none}#L tr.grp td{padding:20px 16px 4px}#L tr.grp:first-child td{padding-top:12px}.grp h2{margin:0}
-#T{align-items:center}.top>b,#T span{white-space:nowrap}#T select{height:28px;padding:0 4px;border-color:transparent;background:var(--card);color:var(--brand);font-weight:500}#T label{white-space:nowrap}
+#T{align-items:center}.top>b,#T span{white-space:nowrap}#T select{height:28px;padding:0 28px 0 8px;border-color:transparent;background-color:var(--card);color:var(--brand);font-weight:500}#T label{white-space:nowrap}
 #L tbody tr:hover td{background:var(--raised)}
 #L tbody tr:focus-visible{outline-offset:-2px}#L tbody tr.on td{background:var(--sel)}tr.on .av{background:var(--card)}
 .who{display:flex;gap:12px;min-width:0}.who>div{min-width:0}
@@ -118,7 +124,7 @@ summary{color:var(--link);cursor:pointer;margin-top:12px;width:max-content}
  .season dl{grid-template-columns:repeat(4,auto)}
  #L tr.grp{display:block;padding:20px 16px 0}#L tr.grp td,#L tr.grp:first-child td{padding:0}
  .top{height:auto;padding:12px 16px;flex-wrap:wrap}#T{margin:0;width:100%;flex-wrap:wrap;font-size:13px}
- #L tbody tr td.c2:last-child{padding:0}.bar select{flex:1 1 40%;min-width:0}.bar #q{flex:1 1 40%;min-width:0;width:auto}
+ #L tbody tr td.c2:last-child{padding:0}.bar select{flex:1 1 auto;min-width:0;max-width:100%}.bar #q{flex:1 1 100%;min-width:0;width:auto}
  nav{padding:0 4px;gap:0;overflow-x:auto;scrollbar-width:none}nav button{flex:1 1 auto;padding:0 3px;font-size:13px;height:44px;white-space:nowrap}
  #L table,#L tbody{display:block}#L thead{display:none}
  #L tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px}
