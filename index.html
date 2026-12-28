@@ -1136,7 +1136,7 @@ function drawHome(){const all=recs(),asks=all.filter(x=>x.ask);
   <h1 class="h1b">Open offers</h1>${open.length?`<ol>${open.map(offerCard).join('')}</ol>`:'<p class="sub">No open offers</p>'}
   ${said.length?`<h2>Timing in other notes</h2><div class="more">${said.map(n=>`<button data-go="teams:${n.team}"><span>${e(club[n.team].city)}<span class="sub">${e(n.text)}</span></span><span class="sub nw">${day(n.at)}</span></button>`).join('')}</div>`:''}
   ${asks.length?`<div class="more ask"><button data-group="2"><span>Players to ask about</span><b>${asks.length}</b></button></div>`:''}</div>`;return []}
-/** The rules the Director of Acquisitions can change. Each has a short list of values, so a typo can't break the search. */
+/** The rules the GM and the Director of Acquisitions can change. Each has a short list of values, so a typo can't break the search. */
 const mil=v=>`$${v}M`,RULES=[['salary','Salary we can add','Across every trade we make before the deadline',[0,5,10,15,20,30],mil],
  ['ours','Weight on our own value','The rest of the ranking goes to market value',[0,25,50,75,100],v=>v+'%'],
  ['chance','Lowest chance to recommend','Trades below this stay off Home',[1,2,3,4],v=>LIKE[v]],
@@ -1145,7 +1145,7 @@ const FIRST={...SET};
 /** Puts the saved rules to work. Anything unknown in saved work falls back to the starting value. */
 function useRules(){const s=S.set&&typeof S.set==='object'?S.set:{};for(const [k,,,l] of RULES)SET[k]=l.includes(s[k])?s[k]:FIRST[k];D.plan.maxSalaryAdded=SET.salary;D.plan.rules.noRentalForTop10=!!SET.rental}
 function drawRules(){const log=(Array.isArray(S.setLog)?S.setLog:[]).filter(x=>x&&RULES.some(r=>r[0]===x.key)&&typeof x.at==='string'),R=k=>RULES.find(r=>r[0]===k),top=bestTrades();
-  $('#L').innerHTML=`<div class="hm"><h1>Settings</h1><div class="sub set0">The Director of Acquisitions sets the rules for best trades.</div>
+  $('#L').innerHTML=`<div class="hm"><h1>Settings</h1><div class="sub set0">The GM and the Director of Acquisitions set the rules for best trades.</div>
   <div class="more">${RULES.map(([k,t,d,l,f])=>`<label class="set"><span>${t}<span class="sub">${d}</span></span><select data-rule="${k}">${l.map(v=>opt(v,f(v),SET[k])).join('')}</select></label>`).join('')}</div>
   ${RULES.some(([k])=>SET[k]!==FIRST[k])?'<p><button data-do="firstrules">Put back the starting rules</button></p>':''}
   <h2>Best trades with these rules</h2><div class="more">${top.length?top.map(x=>`<button data-go="recs:${x.id}"><span>${e(label(x))}<span class="sub">${e(club[x.id].city)}</span></span><b>${nice(x.v)}</b></button>`).join(''):'<div class="set sub">No trade clears these rules</div>'}</div>
