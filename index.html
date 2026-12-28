@@ -1167,19 +1167,28 @@ function drawList(){if(ui.tab==='recs')return drawHome();if(ui.tab==='rules')ret
 /** On a major league contract: in the majors or on a 40-man roster, with a salary on record. */
 const paid=p=>p.salary2026!=null&&(p.level==='MLB'||p.forty);
 const fld=(l,v,w)=>`<div${w?' class="wide"':''}><dt>${l}</dt><dd>${v}</dd></div>`;
-function noteList(l,ctx){return newest(l).map(n=>`<div class="note">${ICON[n.how]||ICON['']}<p>${linked(n)}</p><div class="sub"><span>${when(n.at)}, ${time(n.at)}</span><span>${e(n.by)}${n.who?`, ${n.how?e(n.how.toLowerCase())+' with ':''}${e(n.who)}`:''}</span>${ctx!=='club'?(n.team===US?'<span>Our team</span>':link('teams',n.team,club[n.team].city)):''}${n.mine?`<button class="a" data-del="${n.id}">Delete</button>`:''}</div></div>`).join('')||'<div class="sub">No notes yet</div>'}
+function noteList(l,ctx){return newest(l).map(n=>`<div class="note">${ICON[n.how]||ICON['']}<p>${linked(n)}</p><div class="sub"><span>${when(n.at)}, ${time(n.at)}</span><span>${e(n.by)}${n.who?`, ${n.how?e(n.how.toLowerCase())+' with ':''}${e(n.who)}`:''}</span>${P(n.playerIds).filter(p=>!(ctx==='player'&&p.id==ui.id.players)&&![p.name,last(p),bare(p)].some(x=>n.text.includes(x))).map(p=>link('players',p.id,last(p))).join('')}${ctx!=='club'?(n.team===US?'<span>Our team</span>':link('teams',n.team,club[n.team].city)):''}${n.mine?`<button class="a" data-del="${n.id}">Delete</button>`:''}</div></div>`).join('')||'<div class="sub">No notes yet</div>'}
 /** The note form opens over any page, or sits on a team's or player's page. */
 const boxed=()=>!!(ui.note&&ui.note.box);let noteBox=0;
 function noteForm(){
   const f=ui.note&&(!ui.note.box||noteBox)?ui.note:null,c=ui.tab==='teams'&&!boxed(),ex=f&&f.open;
   return `<div class="form"><textarea id="nt" placeholder="${c?'What did they say?':boxed()?'Write the note':'Add a note about '+e(last(byId[ui.id.players]))}" aria-label="Note">${e(f?f.text:'')}</textarea><div id="nx"${ex?'':' hidden'}>${ex?noteExtra():''}</div></div>`}
 function noteExtra(){
-  const f=ui.note,all=boxed(),c=ui.tab==='teams'&&!all,with_=c||all&&f.team!==US&&!!club[f.team];
-  return `<div class="said">${f.ids.map(i=>{const p=byId[i],u=p.team===US;return `<span>${e(p.name)} <span class="sub">${p.team}</span></span><select data-said="${i}" aria-label="What changed for ${e(p.name)}">${(u?[['','Just mentioned'],['want','They want him']]:[['','No status change'],['Trade block','Trade block'],['Listening','Listening'],['Not available','Not available']]).map(o=>opt(o[0],o[1],f.said[i]||'')).join('')}</select><button class="a" data-drop="${i}">Remove</button>`}).join('')}</div>
-  <div class="row"><label>Written by<select data-nf="by">${OWN.map(o=>opt(o,o,f.by)).join('')}</select></label>
-  ${c?'':`<label>Applies to<select data-nf="team">${opt(US,'Our team',f.team)}${clubs.map(t=>opt(t.abbr,t.city,f.team)).join('')}</select></label>`}${with_?`<label>Spoke with<select data-nf="who">${['GM','Assistant GM','Pro scouting director','Pro scout'].map(o=>opt(o,o,f.who)).join('')}</select></label>`:''}</div>
+  const f=ui.note,all=boxed(),with_=f.team!==US&&!!club[f.team]&&(all||ui.tab==='teams');
+  return `<div class="row"><label>Applies to<select data-nf="team">${opt(US,'Our team',f.team)}${clubs.map(t=>opt(t.abbr,t.city,f.team)).join('')}</select></label><label class="g">Player<input data-np="1" list="dl" autocomplete="off" placeholder="Add a player"></label></div>
+  <div class="said">${f.ids.map(i=>{const p=byId[i],u=p.team===US;return `<span>${e(p.name)} <span class="sub">${p.team}</span></span><select data-said="${i}" aria-label="What changed for ${e(p.name)}">${(u?[['','Just mentioned'],['want','They want him']]:[['','No status change'],['Trade block','Trade block'],['Listening','Listening'],['Not available','Not available']]).map(o=>opt(o[0],o[1],f.said[i]||'')).join('')}</select><button class="a" data-drop="${i}">Remove</button>`}).join('')}</div>
+  <div class="row"><label>Written by<select data-nf="by">${OWN.map(o=>opt(o,o,f.by)).join('')}</select></label>${with_?`<label>Spoke with<select data-nf="who">${['GM','Assistant GM','Pro scouting director','Pro scout'].map(o=>opt(o,o,f.who)).join('')}</select></label>`:''}</div>
   ${with_?`<div class="row"><label class="g">Next step<input data-nf="step" value="${e(f.step)}" placeholder="Leave blank to keep the current one"></label><label>Due<input type="date" data-nf="due" value="${e(f.due)}"></label></div>`:''}
-  <div class="row"><button class="main" data-do="savenote">Save note</button><button data-do="cancelnote">Cancel</button></div><div id="ne" class="late" style="margin-top:8px" hidden>Name a player, or choose the team it applies to</div>`}
+  <div class="row"><button class="main" data-do="savenote">Save note</button><button data-do="cancelnote">Cancel</button></div><div id="ne" class="late" style="margin-top:8px" hidden></div>`}
+const redrawNote=s=>{ui.note.open=true;$('#nx').innerHTML=noteExtra();if(s&&$('#nx '+s))$('#nx '+s).focus()};
+const plain=s=>norm(s).replace(/[.,’']/g,' ').replace(/\s+/g,' ').trim();
+/** Everyone the note could name, with the chosen team and ours first. */
+const canName=()=>{const f=ui.note,o=p=>p.team===f.team&&f.team!==US?0:p.team===US?1:2;return D.players.filter(p=>!f.ids.includes(p.id)).sort((a,b)=>o(a)-o(b)||(b.surplus?b.surplus.mid:-99)-(a.surplus?a.surplus.mid:-99))};
+const nameTeam=p=>`${p.name}, ${p.team}`;
+/** The one player a typed name means, or nothing when it could be several. */
+function meant(v){const q=plain(v);if(!q)return null;const l=canName(),x=l.filter(p=>plain(nameTeam(p))===q);if(x.length)return x[0];
+  const full=l.filter(p=>plain(p.name)===q);if(full.length===1)return full[0];const some=l.filter(p=>plain(nameTeam(p)).includes(q));return some.length===1?some[0]:null}
+function addToNote(p){const f=ui.note;f.off=f.off.filter(i=>i!==p.id);f.pin=[...f.pin.filter(i=>i!==p.id),p.id];f.ids=[...f.ids,p.id]}
 function tradeTable(l,a){return `<table><thead><tr><th>Trade</th><th class="num">Value to us</th><th>Chance</th><th></th></tr></thead><tbody>${l.map((b,i)=>`<tr><td>${b.idea?'Ask about ':''}${P(b.theirs).map(p=>link('players',p.id,last(p))).join(', ')} for ${P(b.ours).map(p=>link('players',p.id,last(p))).join(', ')}</td><td class="num">${b.idea?'–':tone(b.v)}</td><td>${b.idea?'Not asked':LIKE[setChance(a,b)]||'–'}</td><td class="num"><button class="a" data-start="${a}:${bests()[a].indexOf(b)}">Start trade</button></td></tr>`).join('')}</tbody></table>`}
 const recNow=a=>recs().find(x=>x.id===a);
 /** Trades on the table or found by the search that would fill a position. */
@@ -1250,13 +1259,14 @@ function go(t,id){if(t==='recs'){if(id==null){ui.id.recs=null;ui.group=0}else if
 
 /* ---------- note box ---------- */
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),flat=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function hear(text){const x=flat(text),all=boxed(),at=all?ui.note.team:US,teams=all?[at,US]:ui.tab==='teams'?[ui.id.teams,US]:[byId[ui.id.players].team,US],by={};
+function hear(text){const x=flat(text),all=boxed(),at=all?ui.note.team:US,teams=all?[at,US]:ui.tab==='teams'?[ui.id.teams,ui.note.team,US]:[byId[ui.id.players].team,ui.note.team,US],by={};
   for(const p of D.players)if(teams.includes(p.team)||all&&at===US&&x.includes(flat(p.name))){const l=flat(last(p)).replace(/ (Jr\.|Sr\.|II|III|IV)$/,'');if(l.length<3)continue;const f=x.includes(flat(p.name)),m=f||new RegExp(`(^|[^A-Za-z])${l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![A-Za-z])`).test(x);if(m){const w=(f?1e4:0)+(S.avail[p.id]?1e3:0)+(p.surplus?p.surplus.mid:-99);if(!by[l]||w>by[l][1])by[l]=[p.id,w]}}
   return Object.values(by).map(v=>v[0]).sort((a,b)=>(byId[a].team===US)-(byId[b].team===US))}
-function openNote(text){const own=ui.tab==='players';ui.note={text,open:true,ids:own?[ui.id.players]:[],said:{},off:[],pin:own?[ui.id.players]:[],by:'Director',who:'Assistant GM',team:US,step:'',due:''}}
+function openNote(text){const own=ui.tab==='players';ui.note={text,open:true,ids:own?[ui.id.players]:[],said:{},off:[],pin:own?[ui.id.players]:[],by:'Director',who:'Assistant GM',team:ui.tab==='teams'&&ui.id.teams?ui.id.teams:US,step:'',due:''}}
 document.addEventListener('input',ev=>{const t=ev.target;
   if(t.id==='q'){ui.q=t.value;ui.cap=150;drawList()}
   else if(t.id==='nt'){if(!ui.note)openNote('');const f=ui.note;f.text=t.value;const h=hear(f.text).filter(i=>!f.off.includes(i)),ids=[...new Set([...f.pin.filter(i=>!f.off.includes(i)),...h])];if(ids.join()!==f.ids.join()||$('#nx').hidden){f.ids=ids;f.open=true;$('#nx').hidden=false;$('#nx').innerHTML=noteExtra()}}
+  else if(t.dataset.np&&ui.note){const q=plain(t.value),l=canName(),hit=l.find(p=>nameTeam(p)===t.value);if($('#ne'))$('#ne').hidden=true;if(hit){addToNote(hit);redrawNote('[data-np]');return}$('#dl').innerHTML=l.filter(p=>!q||plain(nameTeam(p)).includes(q)).slice(0,40).map(p=>`<option value="${e(nameTeam(p))}">${e(p.pos)}${p.surplus?`, ${money(p.surplus.mid)}`:''}</option>`).join('')}
   else if(t.dataset.nf&&ui.note)ui.note[t.dataset.nf]=t.value;
   else if(t.dataset.din){const k=t.dataset.din,q=norm(t.value),l=D.players.filter(p=>p.team===t.dataset.club&&p.surplus&&!ui.deal[k].includes(p.id)),hit=l.find(p=>p.name===t.value);if(hit){ui.deal[k].push(hit.id);box(`#O [data-din=${k}]`);return}$('#dl').innerHTML=l.filter(p=>!q||norm(p.name).includes(q)).slice(0,40).map(p=>`<option value="${e(p.name)}">${e(p.pos)}, ${money(p.surplus.mid)}</option>`).join('')}
   else if(t.dataset.in){const q=norm(t.value),tr=S.trades.find(x=>x.id==ui.id.trades);$('#dl').innerHTML=D.players.filter(p=>p.team===t.dataset.club&&p.surplus&&!tr[t.dataset.in].includes(p.id)&&(!q||norm(p.name).includes(q))).slice(0,40).map(p=>`<option value="${e(p.name)}">${e(p.pos)}, ${money(p.surplus.mid)}</option>`).join('');add(t)}});
@@ -1264,16 +1274,17 @@ function add(t){const p=D.players.find(p=>p.team===t.dataset.club&&p.name===t.va
 document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(d.rule){const y=$('#M').scrollTop,k=d.rule;setRules('Rule changed',{[k]:+t.value});$('#M').scrollTop=y;const f=$(`[data-rule=${k}]`);if(f)f.focus();return}
   if(t.id==='dt'){ui.deal.team=t.value;ui.deal.theirs=[];box('#O [data-din=theirs]')}else if(t.id==='df')ui.deal.from=t.value;
   else if(d.set){ui[d.set]=t.value;ui.cap=150;drawList()}
-  else if(d.nf==='team'&&boxed()){const f=ui.note;f.team=t.value;f.ids=[...new Set([...f.pin,...hear(f.text)])].filter(i=>!f.off.includes(i));$('#nx').innerHTML=noteExtra();$('#nx [data-nf=team]').focus()}
+  else if(d.nf==='team'){const f=ui.note;f.team=t.value;f.ids=[...new Set([...f.pin,...hear(f.text)])].filter(i=>!f.off.includes(i));redrawNote('[data-nf=team]')}
   else if(d.said&&ui.note)ui.note.said[d.said]=t.value;
   else if(d.avail){const p=byId[d.avail];act(`${p.name}: ${t.value}`,()=>{if(/^Not (asked|offered)$/.test(t.value))delete S.avail[p.id];else S.avail[p.id]={value:t.value,by:'Director',at:S.now}})}
   else if('lean' in d)act(`Plan set to ${leanName(t.value).toLowerCase()}`,()=>{S.lean=t.value;ui.id.recs=null});
   else if(d.need){const x=d.need,n=+t.value,name=cap(POSN[x]);act(n?`${name} set as need ${n}`:`${name} is not a need`,()=>{const l=S.needs.filter(p=>p!==x);if(n)l.splice(n-1,0,x);S.needs=l;ui.id.recs=null})}
   else if(d.chance)act('Chance saved',()=>S.trades.find(x=>x.id==d.chance).chance=+t.value);
   else if(d.tstat)mark(S.trades.find(x=>x.id==d.tstat),t.value)});
-document.addEventListener('focusin',ev=>{if(ev.target.dataset.in)ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('focusin',ev=>{if(ev.target.dataset.in||ev.target.dataset.np)ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('toggle',ev=>{if(ev.target.dataset&&'more' in ev.target.dataset)ui.more=ev.target.open},true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#O').hidden)DO.closebox();if((ev.key==='Enter'||ev.key===' ')&&(ev.target.dataset.row||ev.target.dataset.offer)){ev.preventDefault();const o=ev.target.dataset;o.offer?go('trades',o.offer):go(ui.tab,o.row)}
+  if(ev.key==='Enter'&&ev.target.dataset.np&&ui.note&&ev.target.value.trim()){ev.preventDefault();const p=meant(ev.target.value);if(p){addToNote(p);redrawNote('[data-np]')}}
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='nt'&&ui.note)DO.savenote();});
 /** Records an offer without leaving the page. */
 function create(a,x,them){const id=Math.max(0,...S.trades.map(t=>t.id))+1,sib=S.trades.filter(t=>t.team===a&&t.theirs.some(i=>x.theirs.includes(i))).pop(),t={id,talk:sib?sib.talk:id,team:a,theirs:[...x.theirs],ours:[...x.ours],from:them?'Them':'Us',status:them?'Waiting on us':'Not sent',due:'',at:S.now,chance:them?5:x.chance||0};S.trades.push(t);return t}
@@ -1313,8 +1324,8 @@ const DO={quick(i,v){const t=S.trades.find(x=>x.id===i);if(t)mark(t,v,1)},
  savedeal(){const x=ui.deal;if(!x.team){$('#dt').focus();return}if(!x.theirs.length&&!x.ours.length){$('[data-din]').focus();return}ui.deal=null;box();let t;act(`Trade added with ${club[x.team].city}`,()=>t=create(x.team,x,x.from==='Them'));$('#toast').insertAdjacentHTML('beforeend',`<button data-go="trades:${t.id}">Open</button>`)},
  closebox(){ui.note=null;ui.deal=null;box()},
  cancelnote(){const b=boxed();ui.note=null;b?box():draw()},
- savenote(){const f=ui.note,x=f.text.trim(),b=boxed();if(!x){$('#nt').focus();return}const team=ui.tab==='teams'&&!b?ui.id.teams:f.team,call=team!==US&&(b||ui.tab==='teams'),ty=[],sets={};
-   if(b&&team===US&&!f.ids.length){$('#ne').hidden=false;return}
+ savenote(){const f=ui.note,x=f.text.trim(),b=boxed();if(!x){$('#nt').focus();return}const say=m=>{$('#ne').textContent=m;$('#ne').hidden=false},np=$('#nx [data-np]');if(np&&np.value.trim()){const p=meant(np.value);if(!p){np.focus();say('Choose the player from the list, or clear the name');return}addToNote(p)}const team=f.team,call=team!==US&&(b||ui.tab==='teams'),ty=[],sets={};
+   if(b&&team===US&&!f.ids.length){say('Choose a player, or the team it applies to');return}
    for(const i of f.ids){const v=f.said[i];if(v==='want')ty.push('Interest');else if(v)sets[i]=v}if(Object.keys(sets).length)ty.push('Available');if(team===US)ty.push('Our view');
    const ids=f.ids,id=Math.max(...S.notes.map(n=>n.id))+1;ui.note=null;if(b)box();act(b?`Note saved to ${team===US?names(ids):club[team].city}`:'Note saved',()=>{S.notes.push({id,team,types:ty.length?[...new Set(ty)]:['General'],text:x,playerIds:ids,at:S.now,by:f.by,who:call?f.who.replace(/^(Assistant|Pro)/,m=>'their '+m.toLowerCase()).replace(/^GM$/,'their GM'):'',how:call?'Call':'',sets:Object.keys(sets).length?sets:null,mine:1});
     for(const i in sets)S.avail[i]={value:sets[i],by:f.by,at:S.now};if(call&&f.step.trim())S.next[team]={text:f.step.trim(),due:f.due||'',by:f.by}})}};
