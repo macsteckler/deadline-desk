@@ -39,7 +39,7 @@ th{text-align:left;font-weight:500;font-size:13px;color:var(--mute);padding:4px 
 #L th{white-space:normal;vertical-align:bottom;position:sticky;top:56px;background:var(--raised);z-index:1;padding:8px}
 th button,th button:hover{background:none;border:0;padding:0;height:auto;font-weight:500;color:inherit}
 th[aria-sort$=ending] button{color:var(--ink)}
-td{padding:8px;vertical-align:top;overflow-wrap:anywhere}
+td{padding:8px;vertical-align:top;overflow-wrap:anywhere}.wh td:first-child,.wh td:last-child{overflow-wrap:normal}
 #L td{padding:12px 8px}
 #L th:first-child,#L td:first-child{padding-left:16px}#L th:last-child,#L td:last-child{padding-right:16px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -834,6 +834,8 @@ const {money,signed,day,time}=F,D=JSON.parse(document.getElementById('D').textCo
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=Object.fromEntries(D.players.map(p=>[p.id,p])),club=Object.fromEntries(D.teams.map(t=>[t.abbr,t])),US='WSH';
 const idOf=n=>{const p=D.players.find(p=>p.name===n&&p.surplus)||D.players.find(p=>p.name===n);return p&&p.id};
+/** A prospect's rank in his own team's system, such as "Nationals No. 8 prospect". */
+const orgRank=p=>`${/(\S+ (?:Sox|Jays)|\S+)$/.exec(club[p.team].name)[1]} No. ${p.orgRank} prospect`;
 const clubs=D.teams.filter(t=>t.abbr!==US),full=a=>club[a]?club[a].name:'Internal';
 
 /* ---------- state: call notes, next steps, trades ---------- */
@@ -1196,8 +1198,8 @@ const rec={
   return `${head(av(x,' big'),cap(POSN[x]),`${place(t)} of 30, ${half.toLowerCase()}`)}
   <dl>${fld('Projected wins left',`${t.w.toFixed(1)} <span class="sub">average team ${t.avg.toFixed(1)}</span>`)}${fld('Best team',`${top.a===US?'Us':link('teams',top.a,club[top.a].city)} <span class="sub">${top.w.toFixed(1)}</span>`)}${ours&&!arm?fld('OPS this season',`${o(ours).replace(' OPS','')} <span class="sub">${last(ours)}, ${nth(reg.filter(p=>p.ops>ours.ops).length+1)} of ${reg.length} regulars</span>`):''}${fld('Need',needPick(t)+(t.filled?' <span class="sub">Filled by a trade</span>':''))}</dl>
   <h2>${arm?'Our staff':'Who plays there'}</h2><table><thead><tr><th>Player</th><th>This season</th><th>Control</th><th class="num">Wins left</th></tr></thead><tbody>${t.l.map(p=>`<tr><td>${link('players',p.id,p.name)}${/^Injured/.test(p.rosterStatus||'')?`<div class="sub">${e(p.rosterStatus.replace('Injured ','').toLowerCase())} injured list</div>`:''}</td><td>${o(p)||'–'}</td><td>${p.controlThrough||'–'}</td><td class="num">${Rules.winsNow(p).toFixed(1)}</td></tr>`).join('')||'<tr><td class="sub">Nobody listed here</td></tr>'}</tbody></table>
-  ${next.length?`<h2>In the minors</h2><table><tbody>${next.map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.level)}</td><td class="num">No. ${p.orgRank} prospect</td></tr>`).join('')}</tbody></table>`:''}
-  <h2>Trades that would help</h2>${h.length?`<table><thead><tr><th>Team</th><th>Trade</th><th class="num">Value to us</th><th>Chance</th></tr></thead><tbody>${h.map(y=>`<tr><td>${link('teams',y.a,club[y.a].city)}</td><td>${y.live?link('trades',y.live,swap(y.t)):y.idea?`Ask about ${e(names(y.t.theirs))}`:e(swap(y.t))}</td><td class="num">${y.idea?'–':tone(y.v)}</td><td>${y.idea?'Not asked':LIKE[y.chance]||'Not set'}</td></tr>`).join('')}</tbody></table>`:`<p class="sub">${t.need?'None found':'None found. Mark this as a need to see players to ask about'}</p>`}`},
+  ${next.length?`<h2>In the minors</h2><table><tbody>${next.map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.level)}</td><td class="num">${e(orgRank(p))}</td></tr>`).join('')}</tbody></table>`:''}
+  <h2>Trades that would help</h2>${h.length?`<table class="wh"><thead><tr><th>Team</th><th>Trade</th><th class="num">Value to us</th><th>Chance</th></tr></thead><tbody>${h.map(y=>`<tr><td>${link('teams',y.a,club[y.a].city)}</td><td>${y.live?link('trades',y.live,swap(y.t)):y.idea?`Ask about ${e(names(y.t.theirs))}`:e(swap(y.t))}</td><td class="num">${y.idea?'–':tone(y.v)}</td><td>${y.idea?'Not asked':LIKE[y.chance]||'Not set'}</td></tr>`).join('')}</tbody></table>`:`<p class="sub">${t.need?'None found':'None found. Mark this as a need to see players to ask about'}</p>`}`},
  recs(a){const x=recNow(a);if(!x)return '<p class="sub">Nothing to recommend here now</p>';const hot=x.ask?[]:[...shared(x.x,a),...depthLeft({id:0,...x.x},a).filter(y=>y.bad).map(y=>y.text)],o=bests()[a].filter(b=>!same(b,x.x)),n=S.next[a],set=n&&n.text===x.title,side=(l,h)=>`<h2>${h}</h2><table><tbody>${P(l).map(p=>{const m=newest(notesOf.player(p.id)),q=m.length?about(p,m):null;return `<tr><td style="width:34%">${link('players',p.id,p.name)}<div class="sub">${e(p.pos)}, ${p.age}</div></td><td>${q?`${e(q.text)}<div class="sub">${when(q.at)}, ${e(q.by)}</div>`:'<span class="sub">No notes</span>'}</td><td class="num">${p.surplus?money(p.surplus.mid):'–'}</td></tr>`}).join('')}</tbody></table>`;
   return `${head(av(a,' big'),e(label(x)),link('teams',a,full(a)))}
   <div class="row">${x.pull?`${tapButtons(x)}<button data-go="trades:${x.tr.id}">Open offer</button>`:x.tr?`${tapButtons(x)}<button data-go="trades:${x.tr.id}">Open offer</button>`:`${tapButtons(x)}<button data-do="startrec">${x.ask?'Start trade':'Change players'}</button>`}${set?'<span class="sub">This is the next step</span>':'<button data-do="recstep">Add as next step</button>'}<button data-do="skiprec">Hide</button></div>
@@ -1217,7 +1219,7 @@ const rec={
   ${ps.length?`<h2>Their players we have asked about</h2><table><tbody>${ps.map(p=>`<tr><td>${link('players',p.id,p.name)}</td><td>${e(p.pos)}</td><td>${e(status(p))}</td><td class="num">${p.surplus?money(p.surplus.mid):'–'}</td></tr>`).join('')}</tbody></table>`:''}`},
  players(i){const p=byId[i],w=wanted(i),n=notesOf.player(i),tr=S.trades.filter(t=>!shut(t)&&[...t.theirs,...t.ours].includes(i)),opts=p.team===US?['Not offered','Trade block','Listening','Untouchable']:['Not asked','Trade block','Listening','Not available'],st=status(p),hit=!['SP','RP'].includes(p.pos);
   return `${head(av(init(p),' p big'),e(p.name),`${p.team===US?'Washington Nationals':link('teams',p.team,full(p.team))}, ${e(p.posLabel)}, age ${p.age}`)}
-  <dl>${fld('Surplus value',p.surplus?money(p.surplus.mid):'Not modeled')}${p.publicMid!=null?fld('Market value',money(p.publicMid)):''}${fld('Control',p.level==='MLB'?(p.controlThrough?'Through '+p.controlThrough:'–'):`${e(p.level)}${p.orgRank?`, no. ${p.orgRank} prospect`:''}`)}</dl>
+  <dl>${fld('Surplus value',p.surplus?money(p.surplus.mid):'Not modeled')}${p.publicMid!=null?fld('Market value',money(p.publicMid)):''}${fld('Control',p.level==='MLB'?(p.controlThrough?'Through '+p.controlThrough:'–'):`${e(p.level)}${p.orgRank?`, ${e(orgRank(p))}`:''}`)}</dl>
   <h2>Notes <span class="sub">${n.length||''}</span></h2>${noteForm()}${noteList(n,'player')}
   <h2>Details</h2><dl>${fld('Status',`<select data-avail="${i}" aria-label="Status">${[...new Set([...opts,st])].map(o=>opt(o,o,st)).join('')}</select>`)}
   ${p.team===US?fld('Wanted by',w.length?w.map(a=>link('teams',a,club[a].city)).join(', '):'Nobody yet'):fld('Our interest',e((D.interest[i]||{}).value||'Not rated'))}
